@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UFC — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    :root{--red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;--wine:#3D0B0B;--gold:#D4AF37;--text:#e8e0e0;--text-muted:#a09090;--nav-h:70px;--card-bg:#1e0e0e;--card-border:rgba(192,57,43,0.3)}
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;justify-content:center;transition:background .35s,box-shadow .35s;background:transparent}
+    .navbar.scrolled{background:var(--red);box-shadow:0 3px 24px rgba(0,0,0,.6)}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;background:#1a0808;border-top:3px solid var(--red);min-width:220px;flex-direction:column;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;padding:13px 20px!important;height:auto!important;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .nav-logo-btn{margin:0 10px;flex-shrink:0;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-placeholder{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+    .logo-placeholder span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);display:flex;align-items:center;color:#fff;transition:opacity .2s;position:absolute;right:32px}
+    .nav-search-btn:hover{opacity:.7}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;position:absolute;right:16px}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#1a0808;z-index:998;flex-direction:column;border-top:2px solid var(--red);box-shadow:0 8px 32px rgba(0,0,0,.8)}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:15px 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .mobile-menu a:hover{background:var(--red)}
+    @media(max-width:900px){.nav-links{display:none}.nav-hamburger{display:block}.nav-search-btn{right:56px}}
+    /* PAGE HEADER */
+    .page-header{margin-top:var(--nav-h);padding:56px 24px 40px;background:linear-gradient(to bottom,#3D0B0B,#1a0505 60%,#0f0808)}
+    .page-header-inner{max-width:1200px;margin:0 auto}
+    .page-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red-light);margin-bottom:10px}
+    .page-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,7vw,78px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#fff;line-height:.9;margin-bottom:16px}
+    .page-sub{font-size:16px;color:var(--text-muted);max-width:640px;line-height:1.65}
+    /* HUB GRID */
+    .hub-section{padding:56px 24px 100px}
+    .hub-inner{max-width:1200px;margin:0 auto}
+    .hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+    @media(max-width:860px){.hub-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){.hub-grid{grid-template-columns:1fr}}
+    .hub-card{background:var(--card-bg);border:1px solid var(--card-border);padding:36px 28px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:background .2s,border-color .2s,transform .2s}
+    .hub-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+    .hub-card:hover{background:#261010;border-color:rgba(192,57,43,.55);transform:translateY(-3px)}
+    .hub-card:hover::after{transform:scaleY(1)}
+    .hub-card-featured{grid-column:span 2;background:linear-gradient(135deg,#261010,#1e0e0e)}
+    @media(max-width:860px){.hub-card-featured{grid-column:span 1}}
+    .card-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red-light)}
+    .card-icon{width:56px;height:56px;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .card-icon svg{width:28px;height:28px;color:var(--red-light)}
+    .card-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#fff;line-height:1}
+    .card-title-lg{font-size:34px}
+    .card-desc{font-size:14px;color:var(--text-muted);line-height:1.7;flex:1}
+    .card-link{display:inline-flex;align-items:center;gap:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red-light);margin-top:4px;transition:color .2s}
+    .hub-card:hover .card-link{color:#fff}
+    /* STAT STRIP */
+    .stat-strip{background:#110909;border-top:1px solid rgba(192,57,43,.15);border-bottom:1px solid rgba(192,57,43,.15);padding:28px 24px}
+    .stat-strip-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+    @media(max-width:700px){.stat-strip-inner{grid-template-columns:repeat(2,1fr)}}
+    .stat-item{text-align:center;padding:16px 20px;border-right:1px solid rgba(192,57,43,.15)}
+    .stat-item:last-child{border:none}
+    .stat-n{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:900;color:#fff;line-height:1}
+    .stat-n span{color:var(--red-light)}
+    .stat-l{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-top:4px}
+    /* FOOTER */
+    footer{background:#0a0404;border-top:1px solid rgba(192,57,43,.2);padding:48px 24px 28px}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+    @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+    .footer-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-bottom:4px}
+    .footer-name span{color:var(--red-light)}
+    .footer-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:12px}
+    .footer-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:250px}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .footer-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
+    .footer-links a:hover{color:#fff}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
+    .footer-copy,.footer-tagline{font-size:12px;color:rgba(255,255,255,.25)}
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown">
+        <a href="atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="rankings.html">Rankings e Campeões</a>
+          <a href="campeoes.html">Histórico de Campeões</a>
+          <a href="lendas.html">Lendas do UFC</a>
+          <a href="todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="artes-marciais.html">Estilos</a></li>
+      <li><a href="index.html" class="nav-logo-btn"><div class="logo-placeholder"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li class="has-dropdown">
+        <a href="ufc.html" style="border-bottom:2px solid rgba(255,255,255,.45)">UFC</a>
+        <div class="dropdown">
+          <a href="ufc.html">O que é o UFC?</a>
+          <a href="ufc/historia.html">História e Eras</a>
+          <a href="ufc/divisoes.html">Divisões e Pesos</a>
+          <a href="ufc/regras.html">Regras e Pontuação</a>
+          <a href="ufc/octogono.html">O Octógono</a>
+          <a href="ufc/como-entrar.html">Como Entrar no UFC</a>
+        </div>
+      </li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+    </ul>
+    <button class="nav-search-btn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="atletas.html">Atletas</a>
+  <a href="rankings.html" style="padding-left:48px;font-size:14px">↳ Rankings</a>
+  <a href="campeoes.html" style="padding-left:48px;font-size:14px">↳ Histórico</a>
+  <a href="lendas.html" style="padding-left:48px;font-size:14px">↳ Lendas</a>
+  <a href="artes-marciais.html">Estilos</a>
+  <a href="ufc.html">UFC</a>
+  <a href="ufc/historia.html" style="padding-left:48px;font-size:14px">↳ História e Eras</a>
+  <a href="ufc/divisoes.html" style="padding-left:48px;font-size:14px">↳ Divisões</a>
+  <a href="ufc/regras.html" style="padding-left:48px;font-size:14px">↳ Regras</a>
+  <a href="ufc/octogono.html" style="padding-left:48px;font-size:14px">↳ O Octógono</a>
+  <a href="ufc/como-entrar.html" style="padding-left:48px;font-size:14px">↳ Como Entrar</a>
+  <a href="noticias.html">Notícias</a>
+  <a href="sobre.html">Sobre Nós</a>
+</div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-label">Enciclopédia · Ultimate Fighting Championship</div>
+    <div class="page-title">Tudo Sobre<br>o UFC</div>
+    <p class="page-sub">Da luta de garagem de 1993 ao maior império do entretenimento esportivo do planeta. Explore cada camada do octógono.</p>
+  </div>
+</div>
+
+<div class="stat-strip">
+  <div class="stat-strip-inner">
+    <div class="stat-item"><div class="stat-n">1993</div><div class="stat-l">Ano de Fundação</div></div>
+    <div class="stat-item"><div class="stat-n"><span>12</span></div><div class="stat-l">Divisões Oficiais</div></div>
+    <div class="stat-item"><div class="stat-n"><span>$</span>4<span>B</span></div><div class="stat-l">Vendido em 2016</div></div>
+    <div class="stat-item"><div class="stat-n">40<span>+</span></div><div class="stat-l">Eventos por Ano</div></div>
+  </div>
+</div>
+
+<div class="hub-section">
+  <div class="hub-inner">
+    <div class="hub-grid">
+
+      <!-- FEATURED: HISTÓRIA -->
+      <a href="ufc/historia.html" class="hub-card hub-card-featured">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="card-eyebrow">A Grande História</div>
+        <div class="card-title card-title-lg">História e<br>Eras do UFC</div>
+        <div class="card-desc">De Denver 1993 à venda de US$ 4 bilhões. A trajetória completa de uma organização que nasceu banida, quase faliu e se tornou o maior espetáculo de combate do mundo. Dana White, Zuffa, Fertitta, Khabib, McGregor — todos os personagens que moldaram o UFC.</div>
+        <span class="card-link">Ler a história completa →</span>
+      </a>
+
+      <!-- DIVISÕES -->
+      <a href="ufc/divisoes.html" class="hub-card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div class="card-eyebrow">Pesos e Categorias</div>
+        <div class="card-title">Divisões<br>e Pesos</div>
+        <div class="card-desc">As 12 divisões oficiais, limites exatos, campeões atuais e a cultura brutal do corte de peso que nenhum canal mainstream explica direito.</div>
+        <span class="card-link">Ver divisões →</span>
+      </a>
+
+      <!-- REGRAS -->
+      <a href="ufc/regras.html" class="hub-card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg></div>
+        <div class="card-eyebrow">Regras Unificadas</div>
+        <div class="card-title">Regras e<br>Pontuação</div>
+        <div class="card-desc">Sistema de 10 pontos, critérios de julgamento, o arsenal legal, as faltas graves e como árbitros e juízes tomam decisões dentro do octógono.</div>
+        <span class="card-link">Ver regras →</span>
+      </a>
+
+      <!-- OCTÓGONO -->
+      <a href="ufc/octogono.html" class="hub-card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="7.86,2 16.14,2 22,7.86 22,16.14 16.14,22 7.86,22 2,16.14 2,7.86"/></svg></div>
+        <div class="card-eyebrow">A Arena</div>
+        <div class="card-title">O Octógono</div>
+        <div class="card-desc">Por que oito lados? História, geometria, materiais, dimensões e por que a grade mudou completamente a estratégia do MMA moderno.</div>
+        <span class="card-link">Conhecer o octógono →</span>
+      </a>
+
+      <!-- COMO ENTRAR -->
+      <a href="ufc/como-entrar.html" class="hub-card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10,17 15,12 10,7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></div>
+        <div class="card-eyebrow">O Caminho</div>
+        <div class="card-title">Como Entrar<br>no UFC</div>
+        <div class="card-desc">Contender Series, The Ultimate Fighter, feeder leagues. O caminho real e impiedoso até o contrato que muda uma vida — e por que 99% dos lutadores nunca chegam lá.</div>
+        <span class="card-link">Ver o caminho →</span>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-name">Muito <span>Murro</span> Aqui</div><div class="footer-tag">M · M · A</div><p class="footer-desc">O hub definitivo de MMA e UFC em português. Conteúdo enciclopédico sobre atletas, divisões, artes marciais e a história do esporte mais emocionante do planeta.</p></div>
+      <div><div class="footer-col-title">Atletas</div><ul class="footer-links"><li><a href="atletas.html">Todos os Atletas</a></li><li><a href="rankings.html">Rankings P4P</a></li><li><a href="campeoes.html">Histórico</a></li><li><a href="lendas.html">Lendas</a></li></ul></div>
+      <div><div class="footer-col-title">UFC</div><ul class="footer-links"><li><a href="ufc/historia.html">História</a></li><li><a href="ufc/divisoes.html">Divisões</a></li><li><a href="ufc/regras.html">Regras</a></li><li><a href="ufc/octogono.html">Octógono</a></li></ul></div>
+      <div><div class="footer-col-title">Site</div><ul class="footer-links"><li><a href="artes-marciais.html">Estilos</a></li><li><a href="noticias.html">Notícias</a></li><li><a href="sobre.html">Sobre Nós</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Muito Murro Aqui. Conteúdo educacional e informativo.</div>
+      <div class="footer-tagline">⚡ Feito com paixão pelo esporte mais emocionante do mundo</div>
+    </div>
+  </div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>40));
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+</script>
+</body>
+</html>

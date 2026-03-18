@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atletas — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    :root{
+      --red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;
+      --wine:#3D0B0B;--black:#0f0808;--card-bg:#1e0e0e;
+      --card-border:rgba(192,57,43,0.3);--text:#e8e0e0;--text-muted:#a09090;--nav-h:70px;
+    }
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;
+      background:rgba(15,8,8,0.94);backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(192,57,43,0.2);
+      display:flex;align-items:center;justify-content:center}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;
+      display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;
+      letter-spacing:.14em;text-transform:uppercase;color:#fff;
+      padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .nav-links>li>a.active{color:var(--red-light)}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;
+      background:#1a0808;border-top:3px solid var(--red);min-width:210px;flex-direction:column;
+      z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;
+      padding:13px 20px!important;height:auto!important;
+      border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .nav-logo-btn{margin:0 10px;flex-shrink:0;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-ph{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);
+      display:flex;align-items:center;justify-content:center}
+    .logo-ph span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;
+      color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);
+      display:flex;align-items:center;color:#fff;transition:opacity .2s;position:absolute;right:32px}
+    .nav-search-btn:hover{opacity:.7}
+    .nav-search-btn svg{width:20px;height:20px}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;
+      color:#fff;padding:8px;position:absolute;right:16px}
+    .nav-hamburger svg{width:26px;height:26px}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+      background:#1a0808;z-index:998;flex-direction:column;border-top:2px solid var(--red)}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;color:#fff;
+      padding:15px 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .mobile-menu a:hover{background:var(--red)}
+    /* PAGE HERO */
+    .page-hero{margin-top:var(--nav-h);position:relative;overflow:hidden;
+      background:linear-gradient(to bottom,#3D0B0B 0%,#1a0505 60%,#0f0808 100%);
+      min-height:400px;display:grid;grid-template-columns:240px 1fr 240px}
+    .hero-photo{position:relative;overflow:hidden}
+    .hero-photo-ph{width:100%;height:100%;min-height:400px;
+      background:linear-gradient(135deg,#2a0808,#1a0404);
+      display:flex;align-items:center;justify-content:center;font-size:70px;opacity:.15}
+    .hero-photo::after{content:'';position:absolute;inset:0;
+      background:linear-gradient(to right,transparent 55%,#0f0808 100%)}
+    .hero-photo.right::after{background:linear-gradient(to left,transparent 55%,#0f0808 100%)}
+    .hero-center-content{display:flex;flex-direction:column;align-items:center;
+      justify-content:center;padding:50px 32px;text-align:center;z-index:2}
+    .page-title{font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(56px,9vw,100px);font-weight:900;text-transform:uppercase;
+      letter-spacing:.04em;color:#fff;line-height:.9}
+    .page-subtitle{font-size:14px;color:var(--text-muted);margin-top:12px;max-width:460px;line-height:1.65}
+    .hero-group-ph{margin-top:20px;width:300px;max-width:75%;height:160px;
+      background:linear-gradient(135deg,#2a0808,#1a0404);
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,.08);font-size:36px;opacity:.25}
+    @media(max-width:860px){
+      .page-hero{grid-template-columns:1fr}
+      .hero-photo{display:none}
+    }
+    /* SUB SECTION */
+    .sub-section{padding:64px 24px;background:#0f0808}
+    .section-inner{max-width:1200px;margin:0 auto}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+      letter-spacing:.28em;text-transform:uppercase;color:var(--red-light);margin-bottom:8px}
+    .section-title{font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(26px,4vw,44px);font-weight:900;text-transform:uppercase;
+      letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:30px}
+    .sub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+    @media(max-width:580px){.sub-grid{grid-template-columns:1fr}}
+    .sub-card{background:var(--card-bg);border:1px solid var(--card-border);
+      padding:26px 22px;display:flex;flex-direction:column;gap:9px;
+      position:relative;overflow:hidden;
+      transition:background .2s,border-color .2s,transform .2s}
+    .sub-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+    .sub-card:hover{background:#261010;border-color:rgba(192,57,43,.55);transform:translateY(-2px)}
+    .sub-card:hover::before{transform:scaleY(1)}
+    .sub-icon{font-size:28px}
+    .sub-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;
+      text-transform:uppercase;letter-spacing:.05em;color:#fff}
+    .sub-desc{font-size:13px;color:var(--text-muted);line-height:1.65;flex:1}
+    .sub-cta{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;
+      letter-spacing:.18em;text-transform:uppercase;color:var(--red-light);margin-top:4px;
+      transition:color .2s,letter-spacing .2s}
+    .sub-card:hover .sub-cta{color:#fff;letter-spacing:.22em}
+    /* FOOTER */
+    footer{background:#0a0505;border-top:1px solid rgba(192,57,43,.22);padding:48px 24px 24px}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+    @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+    .footer-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;
+      text-transform:uppercase;color:#fff;margin-bottom:2px}
+    .footer-name span{color:var(--red-light)}
+    .footer-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;
+      letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+    .footer-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:240px}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;
+      letter-spacing:.22em;text-transform:uppercase;color:var(--red-light);margin-bottom:14px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .footer-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
+    .footer-links a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .footer-copy{font-size:12px;color:var(--text-muted)}
+    .footer-tagline{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+    /* SEARCH */
+    .search-overlay{display:none;position:fixed;inset:0;z-index:2000;
+      background:rgba(8,3,3,.97);align-items:flex-start;justify-content:center;padding-top:130px}
+    .search-overlay.open{display:flex}
+    .search-wrap{width:100%;max-width:620px;padding:0 24px}
+    .search-input{width:100%;font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;
+      background:transparent;border:none;border-bottom:2px solid var(--red);
+      color:#fff;padding:12px 0;outline:none}
+    .search-input::placeholder{color:rgba(255,255,255,.25)}
+    .search-close{position:fixed;top:28px;right:32px;background:none;border:none;
+      color:rgba(255,255,255,.6);cursor:pointer;font-size:36px;line-height:1;transition:color .2s}
+    .search-close:hover{color:#fff}
+    @media(max-width:860px){
+      .nav-links{display:none!important}
+      .nav-search-btn{right:52px}
+      .nav-hamburger{display:flex}
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown">
+        <a href="atletas.html" class="active">Atletas</a>
+        <div class="dropdown">
+          <a href="atletas.html">Hub de Atletas</a>
+          <a href="campeoes.html">Histórico de Campeões</a>
+          <a href="lendas.html">Lendas do UFC</a>
+          <a href="todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="artes-marciais.html">Estilos</a></li>
+      <li>
+        <a href="index.html" class="nav-logo-btn" style="pointer-events:auto">
+          <div class="logo-ph"><span>MUITO<br>MURRO<br>AQUI</span></div>
+        </a>
+      </li>
+      <li><a href="ufc.html">UFC</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+    </ul>
+    <button class="nav-search-btn" onclick="openSearch()" aria-label="Buscar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="atletas.html">Atletas</a>
+  <a href="campeoes.html" style="padding-left:48px;font-size:14px">↳ Histórico de Campeões</a>
+  <a href="lendas.html" style="padding-left:48px;font-size:14px">↳ Lendas</a>
+  <a href="todos-atletas.html" style="padding-left:48px;font-size:14px">↳ Todos os Lutadores</a>
+  <a href="artes-marciais.html">Estilos</a>
+  <a href="ufc.html">UFC</a>
+  <a href="noticias.html">Notícias</a>
+  <a href="sobre.html">Sobre Nós</a>
+</div>
+
+<div class="page-hero">
+  <div class="hero-photo"><div class="hero-photo-ph">🥊</div></div>
+  <div class="hero-center-content">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--red-light);text-transform:uppercase;margin-bottom:14px">Muito Murro Aqui</div>
+    <div class="page-title">ATLETAS</div>
+    <p class="page-subtitle">Fichas enciclopédicas de campeões, lendas e todos os atletas do UFC — cartel completo, estatísticas e história de cada lutador.</p>
+    <div class="hero-group-ph">🥊🏆🥋</div>
+  </div>
+  <div class="hero-photo right"><div class="hero-photo-ph">🥊</div></div>
+</div>
+
+<section class="sub-section">
+  <div class="section-inner">
+    <div style="text-align:center">
+      <div class="section-label">Navegar por categoria</div>
+      <div class="section-title">O que você quer explorar?</div>
+    </div>
+    <div class="sub-grid">
+      <a href="rankings.html" class="sub-card">
+        <div class="sub-icon">🏆</div>
+        <div class="sub-title">Rankings e Campeões</div>
+        <div class="sub-desc">Os 12 campeões reinantes e o ranking Top 15 de cada divisão — masculino, feminino e P4P.</div>
+        <div class="sub-cta">Ver Todos →</div>
+      </a>
+      <a href="lendas.html" class="sub-card">
+        <div class="sub-icon">⭐</div>
+        <div class="sub-title">Lendas e Ex-Campeões</div>
+        <div class="sub-desc">Guerreiros aposentados, ex-campeões e membros do Hall da Fama que escreveram a história do UFC.</div>
+        <div class="sub-cta">Ver Todos →</div>
+      </a>
+      <a href="campeoes.html" class="sub-card">
+        <div class="sub-icon">📜</div>
+        <div class="sub-title">Histórico de Campeões</div>
+        <div class="sub-desc">Linha do tempo completa de todas as divisões — quem foram os campeões, por quanto tempo e como perderam o cinturão.</div>
+        <div class="sub-cta">Explorar →</div>
+      </a>
+      <a href="todos-atletas.html" class="sub-card">
+        <div class="sub-icon">👥</div>
+        <div class="sub-title">Todos os Lutadores</div>
+        <div class="sub-desc">Roster completo do UFC em ordem alfabética — atletas ativos, em pausa e aposentados, com foto e divisão.</div>
+        <div class="sub-cta">Ver Todos →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-name">Muito <span>Murro</span> Aqui</div>
+        <div class="footer-tag">M · M · A</div>
+        <p class="footer-desc">O hub definitivo de MMA e UFC em português.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Atletas</div>
+        <ul class="footer-links">
+          <li><a href="rankings.html">Rankings e Campeões</a></li>
+          <li><a href="campeoes.html">Histórico de Campeões</a></li>
+          <li><a href="lendas.html">Lendas do UFC</a></li>
+          <li><a href="todos-atletas.html">Todos os Lutadores</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">UFC</div>
+        <ul class="footer-links">
+          <li><a href="ufc.html">O que é o UFC?</a></li>
+          <li><a href="ufc.html#divisoes">Divisões</a></li>
+          <li><a href="ufc.html#regras">Regras</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Conteúdo</div>
+        <ul class="footer-links">
+          <li><a href="artes-marciais.html">Artes Marciais</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
+          <li><a href="sobre.html">Sobre Nós</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Muito Murro Aqui. Conteúdo educacional e informativo.</div>
+      <div class="footer-tagline">⚡ Feito com paixão pelo esporte mais emocionante do mundo</div>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()">✕</button>
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="Buscar atleta, evento..."/>
+  </div>
+</div>
+<script>
+  function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+  function openSearch(){document.getElementById('searchOverlay').classList.add('open');setTimeout(()=>document.getElementById('searchInput').focus(),60)}
+  function closeSearch(){document.getElementById('searchOverlay').classList.remove('open')}
+  document.getElementById('searchOverlay').addEventListener('click',function(e){if(e.target===this)closeSearch()})
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()})
+</script>
+</body>
+</html>

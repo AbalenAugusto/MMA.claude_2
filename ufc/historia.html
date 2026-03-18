@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>História e Eras do UFC — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    :root{--red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;--wine:#3D0B0B;--gold:#D4AF37;--text:#e8e0e0;--text-muted:#a09090;--nav-h:70px;--card-bg:#1e0e0e;--card-border:rgba(192,57,43,0.3)}
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;justify-content:center;transition:background .35s,box-shadow .35s;background:transparent}
+    .navbar.scrolled{background:var(--red);box-shadow:0 3px 24px rgba(0,0,0,.6)}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;background:#1a0808;border-top:3px solid var(--red);min-width:220px;flex-direction:column;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;padding:13px 20px!important;height:auto!important;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .nav-logo-btn{margin:0 10px;flex-shrink:0;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-placeholder{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+    .logo-placeholder span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);display:flex;align-items:center;color:#fff;transition:opacity .2s;position:absolute;right:32px}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;position:absolute;right:16px}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#1a0808;z-index:998;flex-direction:column;border-top:2px solid var(--red);box-shadow:0 8px 32px rgba(0,0,0,.8)}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:15px 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .mobile-menu a:hover{background:var(--red)}
+    @media(max-width:900px){.nav-links{display:none}.nav-hamburger{display:block}.nav-search-btn{right:56px}}
+    /* PAGE HEADER */
+    .page-header{margin-top:var(--nav-h);padding:56px 24px 48px;background:linear-gradient(to bottom,#3D0B0B,#1a0505 60%,#0f0808)}
+    .page-header-inner{max-width:1100px;margin:0 auto}
+    .breadcrumb{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px}
+    .breadcrumb a{color:var(--red-light);transition:color .2s}
+    .breadcrumb a:hover{color:#fff}
+    .page-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red-light);margin-bottom:10px}
+    .page-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(42px,7vw,82px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;color:#fff;line-height:.88;margin-bottom:20px}
+    .page-sub{font-size:16px;color:var(--text-muted);max-width:680px;line-height:1.7}
+    /* INTRO */
+    .intro-section{max-width:1100px;margin:0 auto;padding:56px 24px 0}
+    .intro-text{font-size:16px;color:var(--text-muted);line-height:1.8;max-width:820px}
+    .intro-text p+p{margin-top:16px}
+    .intro-text strong{color:#fff;font-weight:600}
+    .intro-quote{background:#110909;border-left:4px solid var(--red);padding:28px 32px;margin:40px 0}
+    .intro-quote p{font-family:'Barlow Condensed',sans-serif;font-size:clamp(18px,2.5vw,26px);font-weight:700;color:#fff;line-height:1.3;font-style:italic}
+    .intro-quote p span{color:var(--red-light)}
+    /* ERAS */
+    .eras-section{max-width:1100px;margin:0 auto;padding:64px 24px 100px}
+    .eras-heading{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:40px;text-align:center}
+    .era-card{display:grid;grid-template-columns:200px 1fr;gap:0;border:1px solid var(--card-border);margin-bottom:3px;position:relative;overflow:hidden;transition:border-color .3s}
+    .era-card:hover{border-color:rgba(192,57,43,.6)}
+    @media(max-width:700px){.era-card{grid-template-columns:1fr}}
+    /* LADO ESQUERDO — número e período */
+    .era-aside{background:var(--card-bg);padding:40px 28px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--card-border);position:relative}
+    @media(max-width:700px){.era-aside{border-right:none;border-bottom:1px solid var(--card-border);padding:28px 20px}}
+    .era-num{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;color:rgba(192,57,43,.12);line-height:1;position:absolute;top:16px;left:16px;pointer-events:none}
+    .era-period{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--red-light);position:relative;z-index:1;margin-top:60px}
+    .era-sub{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);position:relative;z-index:1;margin-top:6px}
+    .era-highlights{display:flex;flex-direction:column;gap:6px;margin-top:20px;position:relative;z-index:1}
+    .era-hl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:6px}
+    .era-hl::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--red-light);flex-shrink:0}
+    /* LADO DIREITO — conteúdo */
+    .era-body{background:#150a0a;padding:40px 40px 36px}
+    @media(max-width:700px){.era-body{padding:24px 20px}}
+    .era-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;text-transform:uppercase;color:#fff;line-height:1;margin-bottom:20px;border-left:4px solid var(--red);padding-left:16px}
+    .era-text{font-size:15px;color:var(--text-muted);line-height:1.8}
+    .era-text p+p{margin-top:14px}
+    .era-text strong{color:#fff;font-weight:600}
+    .era-personas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .persona-tag{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);color:var(--red-light);padding:5px 12px}
+    /* FOOTER */
+    footer{background:#0a0404;border-top:1px solid rgba(192,57,43,.2);padding:48px 24px 28px}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+    @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+    .footer-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-bottom:4px}
+    .footer-name span{color:var(--red-light)}
+    .footer-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.3em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:12px}
+    .footer-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:250px}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .footer-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
+    .footer-links a:hover{color:#fff}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
+    .footer-copy,.footer-tagline{font-size:12px;color:rgba(255,255,255,.25)}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown">
+        <a href="../atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="../rankings.html">Rankings e Campeões</a>
+          <a href="../campeoes.html">Histórico de Campeões</a>
+          <a href="../lendas.html">Lendas do UFC</a>
+          <a href="../todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="../artes-marciais.html">Estilos</a></li>
+      <li><a href="../index.html" class="nav-logo-btn"><div class="logo-placeholder"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li class="has-dropdown">
+        <a href="../ufc.html" style="border-bottom:2px solid rgba(255,255,255,.45)">UFC</a>
+        <div class="dropdown">
+          <a href="../ufc.html">O que é o UFC?</a>
+          <a href="historia.html">História e Eras</a>
+          <a href="divisoes.html">Divisões e Pesos</a>
+          <a href="regras.html">Regras e Pontuação</a>
+          <a href="octogono.html">O Octógono</a>
+          <a href="como-entrar.html">Como Entrar no UFC</a>
+        </div>
+      </li>
+      <li><a href="../noticias.html">Notícias</a></li>
+      <li><a href="../sobre.html">Sobre Nós</a></li>
+    </ul>
+    <button class="nav-search-btn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../atletas.html">Atletas</a>
+  <a href="../artes-marciais.html">Estilos</a>
+  <a href="../ufc.html">UFC</a>
+  <a href="historia.html" style="padding-left:48px;font-size:14px">↳ História</a>
+  <a href="divisoes.html" style="padding-left:48px;font-size:14px">↳ Divisões</a>
+  <a href="regras.html" style="padding-left:48px;font-size:14px">↳ Regras</a>
+  <a href="octogono.html" style="padding-left:48px;font-size:14px">↳ Octógono</a>
+  <a href="como-entrar.html" style="padding-left:48px;font-size:14px">↳ Como Entrar</a>
+  <a href="../noticias.html">Notícias</a>
+  <a href="../sobre.html">Sobre Nós</a>
+</div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb"><a href="../ufc.html">UFC</a> · História e Eras</div>
+    <div class="page-label">De Denver 1993 ao Império Global</div>
+    <div class="page-title">A História<br>do UFC</div>
+    <p class="page-sub">Como uma organização banida em 36 estados americanos, quase falida e vendida por US$ 2 milhões se tornou um império de US$ 4 bilhões e o esporte mais crescente do planeta.</p>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="intro-section">
+  <div class="intro-text">
+    <p>A história do UFC não é uma trajetória linear de sucesso. É uma história de quase morte, ressurreição improvável e crescimento explosivo — protagonizada por visionários, oportunistas, atletas extraordinários e um presidente de empresa que faz de sua personalidade polarizante uma das maiores ferramentas de marketing do esporte moderno.</p>
+    <p>O Ultimate Fighting Championship não nasceu como um esporte. Nasceu como uma <strong>pergunta</strong>: qual arte marcial vence uma briga real? A resposta que Royce Gracie deu ao mundo em 1993 mudou para sempre o curso das artes marciais. E a empresa que fez essa pergunta, depois de quase desaparecer, se tornou a resposta definitiva para o que o entretenimento esportivo pode ser.</p>
+    <p>Nesta página, contamos toda a trajetória — dos bastidores da criação ao presente dominado por superestrelas globais. Com os personagens reais, os números brutos, as decisões que quase destruíram a organização e as que a tornaram invencível.</p>
+  </div>
+  <div class="intro-quote">
+    <p>"Nós compramos o UFC por <span>US$ 2 milhões</span>. As pessoas achavam que éramos idiotas. Mas nós víamos o que aquilo podia se tornar." — Lorenzo Fertitta</p>
+  </div>
+</div>
+
+<!-- ERAS -->
+<div class="eras-section">
+  <div class="eras-heading">As Cinco Eras da História do UFC</div>
+
+  <!-- ERA 1 -->
+  <div class="era-card">
+    <div class="era-aside">
+      <div class="era-num">01</div>
+      <div class="era-period">1993 — 1999</div>
+      <div class="era-sub">Era dos Pioneiros</div>
+      <div class="era-highlights">
+        <span class="era-hl">UFC 1 a UFC 22</span>
+        <span class="era-hl">Sem divisões de peso</span>
+        <span class="era-hl">Banido em 36 estados</span>
+        <span class="era-hl">Royce Gracie domina</span>
+      </div>
+    </div>
+    <div class="era-body">
+      <div class="era-title">O Choque de Mundos — O Vale-Tudo Original</div>
+      <div class="era-text">
+        <p>Em <strong>12 de novembro de 1993</strong>, no McNichols Sports Arena em Denver, Colorado, aconteceu algo que ninguém sabia como classificar. O executivo de publicidade Art Davie e o mestre de Jiu-Jitsu Brasileiro Rorion Gracie organizaram um torneio com uma premissa provocadora: colocar especialistas de diferentes artes marciais — boxe, wrestling, karatê, kickboxing, sumô, Jiu-Jitsu — num octógono fechado com pouquíssimas regras. Sem divisões de peso. Sem luvas obrigatórias. Sem limite de tempo. A pergunta era simples e brutal: <strong>qual arte marcial é a mais eficaz numa briga real?</strong></p>
+        <p>A resposta foi <strong>Royce Gracie</strong>. O representante da família Gracie, de aparência frágil e estatura moderada, finalizou adversários muito maiores e mais fortes com submissões que o público americano nunca havia visto. Um kickboxer de 100 kg. Um boxeador. Um representante de Savate. Todos foram para o chão e bateram antes de desmaiar. Em uma noite, o Jiu-Jitsu Brasileiro provou ao mundo que a arte marcial mais eficaz não era a mais espetacular — era a que dominava o adversário onde ele não queria estar.</p>
+        <p>O UFC chamou atenção imediata — mas nem toda atenção era boa. O senador americano <strong>John McCain</strong> assistiu a uma fita do evento e chamou publicamente o UFC de <em>"rinha de galos humana"</em>, iniciando uma campanha política para banir o esporte. O resultado foi devastador: até o final dos anos 1990, o UFC estava banido em <strong>36 estados americanos</strong>, sem acesso à TV a cabo e perdendo dinheiro a cada evento. A SEG (Semaphore Entertainment Group), dona original do UFC, estava à beira da falência.</p>
+        <p>Ainda assim, esse período fundou as bases de tudo. O cross-training — treinar múltiplas artes marciais — passou de curiosidade a necessidade depois que especialistas unidimensionais continuavam sendo submetidos. Surgiu a ideia de que o lutador completo, que sabe fazer tudo razoavelmente bem, bate o especialista que sabe fazer uma coisa perfeitamente. Essa descoberta, documentada naquelas primeiras lutas sem filtro, ainda governa o MMA hoje.</p>
+      </div>
+      <div class="era-personas">
+        <span class="persona-tag">Royce Gracie</span>
+        <span class="persona-tag">Dan Severn</span>
+        <span class="persona-tag">Mark Coleman</span>
+        <span class="persona-tag">Art Davie</span>
+        <span class="persona-tag">Rorion Gracie</span>
+        <span class="persona-tag">Ken Shamrock</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERA 2 -->
+  <div class="era-card">
+    <div class="era-aside">
+      <div class="era-num">02</div>
+      <div class="era-period">2001 — 2005</div>
+      <div class="era-sub">Idade das Trevas e Salvação</div>
+      <div class="era-highlights">
+        <span class="era-hl">Compra por US$ 2 milhões</span>
+        <span class="era-hl">Zuffa e irmãos Fertitta</span>
+        <span class="era-hl">Dana White assume</span>
+        <span class="era-hl">Regras Unificadas criadas</span>
+      </div>
+    </div>
+    <div class="era-body">
+      <div class="era-title">A Compra pela Zuffa — Como Dana White Salvou o UFC</div>
+      <div class="era-text">
+        <p>Em <strong>janeiro de 2001</strong>, a SEG vendeu o UFC por meros <strong>US$ 2 milhões</strong> para a Zuffa LLC — empresa controlada pelos irmãos Lorenzo e Frank Fertitta, donos de cassinos em Las Vegas. A maioria do setor achava que era dinheiro jogado fora. O UFC estava banido, sem TV, sem patrocinadores e com reputação destruída pela campanha de McCain. Os Fertitta indicaram seu amigo de infância, <strong>Dana White</strong>, para presidir a empresa.</p>
+        <p>Dana White não sabia nada de administração de empresas de entretenimento. Mas sabia de MMA — havia sido treinador e manager de atletas — e tinha uma convicção absoluta de que o esporte tinha audiência global esperando por ele. Sua primeira decisão estratégica foi aceitar total regulamentação governamental: categorizações de peso rígidas, luvas obrigatórias, rounds cronometrados, comissões atléticas supervisionando. Tudo que tornaria o UFC um esporte credenciado, transmissível e seguro para anunciantes.</p>
+        <p>O período de 2001 a 2004 foi de construção silenciosa e quase anônima. Os eventos continuaram, mas em ginásios menores, com público modesto. O UFC perdia dinheiro ano após ano — os Fertitta investiram mais de <strong>US$ 40 milhões</strong> antes de ver lucro. Em 2004, Chuck Liddell e Randy Couture protagonizaram rivalidades que começavam a criar uma base de fãs real. Mas o grande salto ainda não havia chegado.</p>
+        <p>A virada aconteceu quando Dana White convenceu o canal Spike TV a transmitir o reality show <em>The Ultimate Fighter</em> de forma gratuita — sem custos para a rede. Os Fertitta bancaram toda a produção. Era uma aposta arriscada que quase não aconteceu. Mas funcionou além de qualquer expectativa.</p>
+      </div>
+      <div class="era-personas">
+        <span class="persona-tag">Dana White</span>
+        <span class="persona-tag">Lorenzo Fertitta</span>
+        <span class="persona-tag">Frank Fertitta</span>
+        <span class="persona-tag">Chuck Liddell</span>
+        <span class="persona-tag">Randy Couture</span>
+        <span class="persona-tag">Tito Ortiz</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERA 3 -->
+  <div class="era-card">
+    <div class="era-aside">
+      <div class="era-num">03</div>
+      <div class="era-period">2005 — 2013</div>
+      <div class="era-sub">A Explosão e Era de Ouro</div>
+      <div class="era-highlights">
+        <span class="era-hl">The Ultimate Fighter na TV</span>
+        <span class="era-hl">Anderson Silva — 10 defesas</span>
+        <span class="era-hl">GSP domina o Meio-Médio</span>
+        <span class="era-hl">Jon Jones surge</span>
+      </div>
+    </div>
+    <div class="era-body">
+      <div class="era-title">The Ultimate Fighter e a Era de Ouro dos Campeões</div>
+      <div class="era-text">
+        <p>Em <strong>9 de abril de 2005</strong>, na final do The Ultimate Fighter 1, Forrest Griffin e Stephan Bonnar disputaram 15 minutos de puro caos bem-executado que mudou o UFC para sempre. Os dois lutadores, exaustos, sangrentos e completamente sem nada a perder, foram para frente o tempo inteiro numa guerra que deixou o público do Spike TV em estado de colapso coletivo. Os números de PPV que vieram nos eventos seguintes foram o triplo do que o UFC fazia antes. O esporte tinha finalmente encontrado seu público americano.</p>
+        <p>A era que se seguiu foi a mais rica em termos de dominância técnica que o UFC já viu. <strong>Anderson Silva</strong> assumiu o cinturão do Médio em 2006 e ficou com ele por mais de seis anos — 10 defesas consecutivas, a maioria com performances que ainda são discutidas como exemplos de supremacia artística no MMA. O nocaute em Forrest Griffin, a finalização de Vitor Belfort com chute frontal, o jogo psicológico constante: Silva não apenas vencia, ele humilhava.</p>
+        <p><strong>Georges St-Pierre</strong> fez o mesmo no Meio-Médio: wrestling irrefutável, jab cirúrgico e um sistema de controle tão eficiente que adversários chegavam ao fim de cinco rounds sem entender o que havia acontecido com eles. GSP não apenas ganhou — ele redefiniu o que significa ser um atleta completo de MMA. Sua preparação física, diversidade técnica e QI de luta eram de outro nível.</p>
+        <p>No final desse período, surgiu <strong>Jon Jones</strong> — o atleta mais fisicamente dotado que o octógono já viu. Com 23 anos, Jones se tornou o campeão mais jovem da história do UFC ao nocautear Maurício "Shogun" Rua. Seu alcance anormal, criatividade técnica e ferocidade criaram um estilo único que os adversários simplesmente não conseguiam replicar ou neutralizar. O UFC tinha uma nova superestrela — e também seu personagem mais contraditório.</p>
+      </div>
+      <div class="era-personas">
+        <span class="persona-tag">Anderson Silva</span>
+        <span class="persona-tag">Georges St-Pierre</span>
+        <span class="persona-tag">Jon Jones</span>
+        <span class="persona-tag">Brock Lesnar</span>
+        <span class="persona-tag">Forrest Griffin</span>
+        <span class="persona-tag">Stephan Bonnar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERA 4 -->
+  <div class="era-card">
+    <div class="era-aside">
+      <div class="era-num">04</div>
+      <div class="era-period">2014 — 2019</div>
+      <div class="era-sub">Expansão Global e Superestrelas</div>
+      <div class="era-highlights">
+        <span class="era-hl">Ronda Rousey e o WMMA</span>
+        <span class="era-hl">Conor McGregor — dois cinturões</span>
+        <span class="era-hl">Khabib vs McGregor</span>
+        <span class="era-hl">Venda por US$ 4 bilhões</span>
+      </div>
+    </div>
+    <div class="era-body">
+      <div class="era-title">McGregor, Rousey, Khabib — A Era das Superestrelas Globais</div>
+      <div class="era-text">
+        <p><strong>Ronda Rousey</strong> transformou o MMA feminino de nicho em fenômeno global. Judoca olímpica com timing de arremesso impossível e um armbar tão rápido que adversárias sequer processavam o que havia acontecido antes de bater, Rousey dominou o peso-galo feminino com uma sequência de vitórias em 60 segundos ou menos que não tinha precedente no esporte. Mas foi fora do octógono que seu impacto foi maior: capas de revista, papéis em Hollywood, aparições em programas matinais — ela forçou o UFC a levar as divisões femininas a sério, abrindo caminho para Valentina Shevchenko, Amanda Nunes e todas as que vieram depois.</p>
+        <p>Então chegou <strong>Conor McGregor</strong> — e o MMA nunca mais foi o mesmo. O irlandês trouxe algo que o esporte nunca havia visto em tamanha concentração: carisma de rock star, precisão técnica de cirurgião e a capacidade de transformar qualquer semana de evento num espetáculo global de atenção. Seu nocaute de 13 segundos sobre José Aldo em dezembro de 2015, o mais rápido em uma disputa de cinturão na história do UFC, foi o culminar de uma campanha de marketing e psicologia de combate que durou meses. McGregor depois fez o que parecia impossível — tornou-se campeão simultâneo em duas divisões —, prova de que seu talento técnico era tão real quanto seu talento de entretenimento.</p>
+        <p>Em outubro de 2018, a maior luta da era aconteceu: <strong>Khabib Nurmagomedov vs Conor McGregor</strong>. A rivalidade havia crescido ao longo de anos de provocações que transcenderam o MMA e chegaram ao noticiário mundial. Khabib dominou e submeteu McGregor no quarto round, depois saltou a grade para atacar a equipe do adversário — resultando numa das cenas mais caóticas da história do esporte. A luta tornou-se a mais vendida na história do UFC com 2,4 milhões de PPVs.</p>
+        <p>Em 2016, o grupo Endeavor comprou o UFC por <strong>US$ 4 bilhões</strong> — o maior negócio da história dos esportes de combate, tornando os irmãos Fertitta bilionários e confirmando o que era óbvio: o UFC não era mais apenas uma organização esportiva. Era um império de mídia e entretenimento global.</p>
+      </div>
+      <div class="era-personas">
+        <span class="persona-tag">Conor McGregor</span>
+        <span class="persona-tag">Khabib Nurmagomedov</span>
+        <span class="persona-tag">Ronda Rousey</span>
+        <span class="persona-tag">Nate Diaz</span>
+        <span class="persona-tag">Amanda Nunes</span>
+        <span class="persona-tag">Endeavor Group</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERA 5 -->
+  <div class="era-card">
+    <div class="era-aside">
+      <div class="era-num">05</div>
+      <div class="era-period">2020 — Presente</div>
+      <div class="era-sub">Era Contemporânea</div>
+      <div class="era-highlights">
+        <span class="era-hl">UFC sobrevive ao COVID no APEX</span>
+        <span class="era-hl">Alex Pereira — dois cinturões</span>
+        <span class="era-hl">Islam Makhachev — bicampeão</span>
+        <span class="era-hl">Geração técnica global</span>
+      </div>
+    </div>
+    <div class="era-body">
+      <div class="era-title">Hipértécnica Global — A Era Contemporânea</div>
+      <div class="era-text">
+        <p>Quando a pandemia de COVID-19 paralisou o esporte mundial em março de 2020, o UFC foi a única grande organização esportiva a não parar. Dana White improvisou: alugou uma ilha privada na Flórida (Fight Island, em Abu Dhabi) e construiu um estúdio de eventos no UFC Apex, em Las Vegas, onde os eventos continuaram sem público. A decisão gerou críticas, mas também consolidou o UFC como a organização esportiva mais resiliente e ágil do planeta. Em 2020, o UFC realizou mais de 40 eventos — seu recorde histórico.</p>
+        <p>A era atual é marcada pela <strong>hiper-especialização combinada</strong>. Lutadores que seriam campeões em qualquer era anterior chegam ao UFC e encontram adversários com exatamente a mesma qualidade técnica em quatro ou cinco disciplinas diferentes. O nível médio do roster nunca foi tão alto — o que torna os campeões atuais ainda mais impressionantes.</p>
+        <p><strong>Alex "Poatan" Pereira</strong> escreveu uma das histórias mais extraordinárias do esporte: venceu Anderson Silva, Jon Jones e Khabib Nurmagomedov — em número de divisões conquistadas, não em lutas diretas. Com background em kickboxing (campeão mundial pelo Glory), Poatan subiu ao meio-pesado sem experiência na divisão, dobrou qualquer adversário que apareceu e se tornou um dos campeões mais populares da história do UFC. O Brasil, que havia dado Anderson Silva ao mundo, deu Alex Pereira.</p>
+        <p><strong>Islam Makhachev</strong> herdou o sistema de Khabib e o levou ao nível seguinte: tornou-se bicampeão ao conquistar o meio-médio em novembro de 2025, igualando a marca de 16 vitórias consecutivas de Anderson Silva e consolidando o Daguestão como a nação mais dominante da história do MMA. O sistema dagestaniano de sambo, wrestling e BJJ, construído por Abdulmanap Nurmagomedov, produziu dois dos maiores campeões do esporte — e ainda tem muitos atletas na fila.</p>
+        <p>A era atual prova que o MMA alcançou maturidade técnica e global plena. Campeões vêm da Nova Zelândia, Geórgia, Quirguistão, Brasil, Rússia, Reino Unido. O esporte que nasceu como uma pergunta sobre artes marciais se tornou a resposta sobre o que o esporte humano pode alcançar quando não tem fronteiras geográficas nem técnicas.</p>
+      </div>
+      <div class="era-personas">
+        <span class="persona-tag">Alex Pereira</span>
+        <span class="persona-tag">Islam Makhachev</span>
+        <span class="persona-tag">Ilia Topuria</span>
+        <span class="persona-tag">Khamzat Chimaev</span>
+        <span class="persona-tag">Tom Aspinall</span>
+        <span class="persona-tag">Dana White</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-name">Muito <span>Murro</span> Aqui</div><div class="footer-tag">M · M · A</div><p class="footer-desc">O hub definitivo de MMA e UFC em português. Conteúdo enciclopédico sobre atletas, divisões, artes marciais e a história do esporte mais emocionante do planeta.</p></div>
+      <div><div class="footer-col-title">Atletas</div><ul class="footer-links"><li><a href="../atletas.html">Todos os Atletas</a></li><li><a href="../rankings.html">Rankings P4P</a></li><li><a href="../campeoes.html">Histórico</a></li><li><a href="../lendas.html">Lendas</a></li></ul></div>
+      <div><div class="footer-col-title">UFC</div><ul class="footer-links"><li><a href="divisoes.html">Divisões</a></li><li><a href="regras.html">Regras</a></li><li><a href="octogono.html">Octógono</a></li><li><a href="como-entrar.html">Como Entrar</a></li></ul></div>
+      <div><div class="footer-col-title">Site</div><ul class="footer-links"><li><a href="../artes-marciais.html">Estilos</a></li><li><a href="../noticias.html">Notícias</a></li><li><a href="../sobre.html">Sobre Nós</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Muito Murro Aqui. Conteúdo educacional e informativo.</div>
+      <div class="footer-tagline">⚡ Feito com paixão pelo esporte mais emocionante do mundo</div>
+    </div>
+  </div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>40));
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+</script>
+</body>
+</html>

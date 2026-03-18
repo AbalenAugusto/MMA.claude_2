@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lendas do UFC — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    :root{--red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;--gold:#D4A017;--gold-light:#F0C040;--card-bg:#1e0e0e;--card-border:rgba(192,57,43,0.3);--text:#e8e0e0;--text-muted:#a09090;--nav-h:70px}
+
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;background:rgba(15,8,8,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(192,57,43,.2);display:flex;align-items:center;justify-content:center}
+    .navbar.scrolled{background:var(--red)}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .nav-links>li>a.active{color:var(--gold-light)}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;background:#1a0808;border-top:3px solid var(--red);min-width:210px;flex-direction:column;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;padding:13px 20px!important;height:auto!important;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .nav-logo-btn{margin:0 10px;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-placeholder{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+    .logo-placeholder span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);display:flex;align-items:center;color:#fff;position:absolute;right:32px;transition:opacity .2s}
+    .nav-search-btn:hover{opacity:.7}
+    .nav-search-btn svg{width:20px;height:20px}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;position:absolute;right:16px}
+    .nav-hamburger svg{width:26px;height:26px}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#1a0808;z-index:998;flex-direction:column;border-top:2px solid var(--red)}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:15px 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .mobile-menu a:hover{background:var(--red)}
+
+    /* HEADER */
+    .page-header{margin-top:var(--nav-h);padding:56px 24px 40px;background:linear-gradient(to bottom,#3D0B0B,#0f0808);text-align:center}
+    .page-header .label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red-light);margin-bottom:10px}
+    .page-header h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,7vw,84px);font-weight:900;text-transform:uppercase;color:#fff;line-height:.9}
+    .page-header p{font-size:15px;color:var(--text-muted);margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+    /* TABS */
+    .tabs-bar{background:#110909;border-bottom:2px solid rgba(192,57,43,.2);display:flex;justify-content:center;position:sticky;top:var(--nav-h);z-index:100}
+    .tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);background:none;border:none;padding:16px 32px;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;margin-bottom:-2px}
+    .tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+    .tab-panel{display:none;padding:48px 24px}
+    .tab-panel.active{display:block}
+
+    /* GRID 5 colunas */
+    .legends-grid{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+    @media(max-width:1100px){.legends-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:860px){.legends-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:580px){.legends-grid{grid-template-columns:repeat(2,1fr)}}
+
+    .legend-card{background:var(--card-bg);border:1px solid var(--card-border);overflow:hidden;position:relative;transition:border-color .2s,transform .2s}
+    .legend-card:hover{border-color:rgba(192,57,43,.6);transform:translateY(-3px)}
+    .legend-card:hover .card-photo-ph{font-size:64px}
+
+    .card-photo{height:200px;background:linear-gradient(135deg,#2a0808,#1a0404);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .card-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+    .card-photo-ph{font-size:56px;opacity:.18;transition:font-size .3s}
+    .card-photo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,14,14,1) 0%,transparent 55%)}
+
+    /* badge posição/status */
+    .card-status{position:absolute;top:10px;left:10px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:3px 8px}
+    .status-hof{background:var(--gold);color:#1a0808}
+    .status-active{background:var(--red);color:#fff}
+    .status-retired{background:rgba(255,255,255,.15);color:#fff}
+
+    .card-body{padding:14px 16px 18px}
+    .card-cat{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red-light);margin-bottom:5px}
+    .card-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;color:#fff;line-height:1;margin-bottom:6px}
+    .card-record{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--gold);margin-bottom:6px}
+    .card-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
+
+    /* SEARCH */
+    .search-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(8,3,3,.97);align-items:flex-start;justify-content:center;padding-top:130px}
+    .search-overlay.open{display:flex}
+    .search-wrap{width:100%;max-width:620px;padding:0 24px}
+    .search-input{width:100%;font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;background:transparent;border:none;border-bottom:2px solid var(--red);color:#fff;padding:12px 0;outline:none}
+    .search-input::placeholder{color:rgba(255,255,255,.25)}
+    .search-close{position:fixed;top:28px;right:32px;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:36px;line-height:1}
+    .search-close:hover{color:#fff}
+
+    /* FOOTER */
+    footer{background:#0a0505;border-top:1px solid rgba(192,57,43,.22);padding:56px 24px 28px}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+    .footer-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:2px}
+    .footer-name span{color:var(--red-light)}
+    .footer-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+    .footer-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:250px}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red-light);margin-bottom:16px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .footer-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
+    .footer-links a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .footer-copy{font-size:12px;color:var(--text-muted)}
+    .footer-tagline{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+
+    @media(max-width:860px){.nav-links{display:none!important}.nav-search-btn{right:52px}.nav-hamburger{display:flex}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown"><a href="atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="rankings.html">Rankings &amp; Campeões</a>
+          <a href="campeoes.html">Histórico de Campeões</a>
+          <a href="lendas.html">Lendas do UFC</a>
+          <a href="todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="artes-marciais.html">Estilos</a></li>
+      <li><a href="index.html" class="nav-logo-btn"><div class="logo-placeholder"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li><a href="ufc.html">UFC</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+    </ul>
+    <button class="nav-search-btn" onclick="openSearch()" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-hamburger" onclick="toggleMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="atletas.html">Atletas</a>
+  <a href="rankings.html" style="padding-left:48px;font-size:14px">↳ Rankings &amp; Campeões</a>
+  <a href="campeoes.html" style="padding-left:48px;font-size:14px">↳ Histórico</a>
+  <a href="lendas.html" style="padding-left:48px;font-size:14px">↳ Lendas</a>
+  <a href="artes-marciais.html">Estilos</a>
+  <a href="ufc.html">UFC</a><a href="noticias.html">Notícias</a><a href="sobre.html">Sobre Nós</a>
+</div>
+
+<div class="page-header">
+  <div class="label">Hall da Fama</div>
+  <h1>Lendas e<br>Ex-Campeões</h1>
+  <p>Os lutadores que forjaram a história do MMA. Os que ainda competem no octógono e os que já penduraram as luvas após construírem legados imortais.</p>
+</div>
+
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('ativ',event)">Ativos</button>
+  <button class="tab-btn" onclick="showTab('apos',event)">Aposentados</button>
+</div>
+
+<div class="tab-panel active" id="tab-ativ">
+  <div class="legends-grid">
+
+    <a href="atletas/charles-oliveira.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Leve</div><div class="card-name">Charles Oliveira</div><div class="card-record">34-10-0 (1 NC)</div><div class="card-desc">Recordista absoluto de finalizações e bônus na história do UFC.</div></div>
+    </a>
+
+    <a href="atletas/alex-pereira.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Pesado · Ex-Campeão</div><div class="card-name">Alex Pereira</div><div class="card-record">13-2-0</div><div class="card-desc">"Poatan" conquistou dois cinturões em tempo recorde.</div></div>
+    </a>
+
+    <a href="atletas/max-holloway.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo · BMF</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Pena · BMF</div><div class="card-name">Max Holloway</div><div class="card-record">26-8-0</div><div class="card-desc">Ex-campeão peso-pena e atual detentor do cinturão BMF.</div></div>
+    </a>
+
+    <a href="atletas/kamaru-usman.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Médio · Ex-Campeão</div><div class="card-name">Kamaru Usman</div><div class="card-record">20-4-0</div><div class="card-desc">Dominou a divisão com sequência histórica de defesas.</div></div>
+    </a>
+
+    <a href="atletas/leon-edwards.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Médio · Ex-Campeão</div><div class="card-name">Leon Edwards</div><div class="card-record">22-4-0</div><div class="card-desc">Chocou o mundo com nocaute no último round sobre Usman.</div></div>
+    </a>
+
+    <a href="atletas/robert-whittaker.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Médio · Ex-Campeão</div><div class="card-name">Robert Whittaker</div><div class="card-record">27-8-0</div><div class="card-desc">Um dos melhores médios da história — técnico e guerreiro.</div></div>
+    </a>
+
+    <a href="atletas/michael-chandler.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Leve</div><div class="card-name">Michael Chandler</div><div class="card-record">23-8-0</div><div class="card-desc">Ex-campeão Bellator, conhecido por suas lutas épicas.</div></div>
+    </a>
+
+    <a href="atletas/israel-adesanya.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Médio · Ex-Campeão</div><div class="card-name">Israel Adesanya</div><div class="card-record">24-4-0</div><div class="card-desc">Dominou a divisão dos médios com trocação técnica superior.</div></div>
+    </a>
+
+    <a href="atletas/dustin-poirier.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativo</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Leve · Ex-Int.</div><div class="card-name">Dustin Poirier</div><div class="card-record">30-9-0</div><div class="card-desc">Um dos mais queridos da divisão, autor de guerras memoráveis.</div></div>
+    </a>
+
+    <a href="atletas/valentina-shevchenko.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-active">Ativa</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Mosca Fem. · Ex-Campeã</div><div class="card-name">Valentina Shevchenko</div><div class="card-record">24-4-1</div><div class="card-desc">Bicampeã, a mais dominante de sua geração no feminino.</div></div>
+    </a>
+
+  </div>
+</div>
+
+<div class="tab-panel" id="tab-apos">
+  <div class="legends-grid">
+
+    <a href="atletas/anderson-silva.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🕷️</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Médio · GOAT</div><div class="card-name">Anderson Silva</div><div class="card-record">34-11-0</div><div class="card-desc">Maior reinado da história: 2.457 dias e 10 defesas de título.</div></div>
+    </a>
+
+    <a href="atletas/khabib-nurmagomedov.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🦅</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Leve · Invicto</div><div class="card-name">Khabib Nurmagomedov</div><div class="card-record">29-0-0</div><div class="card-desc">Aposentou-se invicto com o reinado mais dominante do peso-leve.</div></div>
+    </a>
+
+    <a href="atletas/georges-st-pierre.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥋</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Médio &amp; Médio</div><div class="card-name">Georges St-Pierre</div><div class="card-record">26-2-0</div><div class="card-desc">Protótipo do lutador completo. Dois cinturões em categorias diferentes.</div></div>
+    </a>
+
+    <a href="atletas/jon-jones.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🦁</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Pesado &amp; Pesado</div><div class="card-name">Jon Jones</div><div class="card-record">27-1-0 (1 NC)</div><div class="card-desc">Considerado por muitos o maior de todos os tempos.</div></div>
+    </a>
+
+    <a href="atletas/amanda-nunes.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🦁</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Galo &amp; Pena Fem. · GOAT</div><div class="card-name">Amanda Nunes</div><div class="card-record">23-5-0</div><div class="card-desc">A maior de todos os tempos — defendeu dois cinturões simultaneamente.</div></div>
+    </a>
+
+    <a href="atletas/conor-mcgregor.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">💬</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Pena &amp; Leve · Campeão Duplo</div><div class="card-name">Conor McGregor</div><div class="card-record">22-6-0</div><div class="card-desc">Primeiro a ostentar dois cinturões simultaneamente. Fenômeno global.</div></div>
+    </a>
+
+    <a href="atletas/chuck-liddell.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🧊</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Pesado · Ícone</div><div class="card-name">Chuck Liddell</div><div class="card-record">21-9-0</div><div class="card-desc">O "Iceman" popularizou o MMA com seus nocautes devastadores.</div></div>
+    </a>
+
+    <a href="atletas/randy-couture.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🎖️</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Pesado &amp; Pesado</div><div class="card-name">Randy Couture</div><div class="card-record">19-11-0</div><div class="card-desc">Primeiro "vovô" campeão — campeão em duas divisões em diferentes eras.</div></div>
+    </a>
+
+    <a href="atletas/royce-gracie.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥋</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Pioneiro · Fundador</div><div class="card-name">Royce Gracie</div><div class="card-record">15-2-3</div><div class="card-desc">O homem que apresentou o BJJ e o MMA ao mundo no UFC 1.</div></div>
+    </a>
+
+    <a href="atletas/ronda-rousey.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🏆</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Galo Fem. · Pioneira</div><div class="card-name">Ronda Rousey</div><div class="card-record">12-2-0</div><div class="card-desc">Primeira campeã feminina do UFC. Abriu as portas para o MMA feminino.</div></div>
+    </a>
+
+    <a href="atletas/matt-hughes.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Médio</div><div class="card-name">Matt Hughes</div><div class="card-record">46-9-0</div><div class="card-desc">Dois reinados dominantes no meio-médio. Um dos maiores wrestlers do esporte.</div></div>
+    </a>
+
+    <a href="atletas/tito-ortiz.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Meio-Pesado</div><div class="card-name">Tito Ortiz</div><div class="card-record">22-16-1</div><div class="card-desc">Uma das primeiras grandes estrelas e personalidades do UFC.</div></div>
+    </a>
+
+    <a href="atletas/bj-penn.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥋</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Leve &amp; Meio-Médio</div><div class="card-name">BJ Penn</div><div class="card-record">16-14-2</div><div class="card-desc">Lenda que dominou duas categorias com talento natural incomparável.</div></div>
+    </a>
+
+    <a href="atletas/frankie-edgar.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Peso-Leve · Ex-Campeão</div><div class="card-name">Frankie Edgar</div><div class="card-record">24-12-1</div><div class="card-desc">Superou adversários muito maiores com coração e técnica.</div></div>
+    </a>
+
+    <a href="atletas/junior-dos-santos.html" class="legend-card">
+      <div class="card-photo"><div class="card-photo-ph">🥊</div><div class="card-photo-overlay"></div><span class="card-status status-hof">Hall da Fama</span></div>
+      <div class="card-body"><div class="card-cat">Pesado · Ex-Campeão</div><div class="card-name">Junior Cigano</div><div class="card-record">21-10-0</div><div class="card-desc">Conquista histórica no primeiro evento do UFC na TV aberta dos EUA.</div></div>
+    </a>
+
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()">✕</button>
+  <div class="search-wrap"><input class="search-input" id="searchInput" type="text" placeholder="Buscar atleta..."/></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-name">Muito <span>Murro</span> Aqui</div><div class="footer-tag">M · M · A</div><p class="footer-desc">O hub definitivo de MMA e UFC em português.</p></div>
+      <div><div class="footer-col-title">Atletas</div><ul class="footer-links"><li><a href="atletas.html">Todos os Atletas</a></li><li><a href="rankings.html">Rankings</a></li><li><a href="campeoes.html">Histórico</a></li><li><a href="lendas.html">Lendas</a></li></ul></div>
+      <div><div class="footer-col-title">UFC</div><ul class="footer-links"><li><a href="ufc.html">O que é o UFC?</a></li><li><a href="ufc.html#divisoes">Divisões</a></li><li><a href="ufc.html#regras">Regras</a></li></ul></div>
+      <div><div class="footer-col-title">Conteúdo</div><ul class="footer-links"><li><a href="artes-marciais.html">Artes Marciais</a></li><li><a href="noticias.html">Notícias</a></li><li><a href="sobre.html">Sobre Nós</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 Muito Murro Aqui.</div><div class="footer-tagline">⚡ Feito com paixão pelo esporte mais emocionante do mundo</div></div>
+  </div>
+</footer>
+
+<script>
+  function showTab(id,e){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    e.target.classList.add('active');
+    document.getElementById('tab-'+id).classList.add('active');
+  }
+  window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>50),{passive:true});
+  function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+  function openSearch(){document.getElementById('searchOverlay').classList.add('open');setTimeout(()=>document.getElementById('searchInput').focus(),60)}
+  function closeSearch(){document.getElementById('searchOverlay').classList.remove('open')}
+  document.getElementById('searchOverlay').addEventListener('click',function(e){if(e.target===this)closeSearch()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});
+</script>
+</body>
+</html>

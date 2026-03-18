@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Histórico de Campeões — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    :root{
+      --red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;
+      --gold:#D4AF37;--gold-light:#F0C040;--gold-dim:#8B6914;
+      --card-bg:#1a0a0a;--card-border:rgba(192,57,43,0.25);
+      --text:#e8e0e0;--text-muted:#a09090;--nav-h:70px;
+      --interino:#7B5EA7;--interino-light:#A07DD0;
+    }
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;
+      background:rgba(15,8,8,.96);backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(192,57,43,.2);
+      display:flex;align-items:center;justify-content:center;transition:background .3s}
+    .navbar.scrolled{background:#1a0505}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;
+      display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;
+      letter-spacing:.14em;text-transform:uppercase;color:#fff;
+      padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .nav-links>li>a.active{color:var(--red-light)}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;
+      background:#1a0808;border-top:3px solid var(--red);min-width:220px;flex-direction:column;
+      z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;
+      padding:13px 20px!important;height:auto!important;
+      border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .dropdown a.active-sub{color:var(--red-light)!important;background:rgba(192,57,43,.15)}
+    .nav-logo-btn{margin:0 10px;flex-shrink:0;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-ph{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);
+      display:flex;align-items:center;justify-content:center}
+    .logo-ph span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;
+      color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);
+      color:#fff;font-size:18px;display:flex;align-items:center;transition:color .2s}
+    .nav-search-btn:hover{color:var(--red-light)}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;
+      position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;
+      background:#0f0808;z-index:999;overflow-y:auto;flex-direction:column;padding:20px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.1em;color:#fff;padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.08)}
+    .mobile-menu a:hover{color:var(--red-light)}
+
+    /* HERO */
+    .page-hero{margin-top:var(--nav-h);padding:80px 32px 48px;text-align:center;
+      background:linear-gradient(180deg,#2a0808 0%,#0f0808 100%)}
+    .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,8vw,90px);
+      font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;
+      text-shadow:0 0 60px rgba(192,57,43,.5)}
+    .page-hero p{color:var(--text-muted);font-size:16px;margin-top:12px}
+
+    /* TABS */
+    .tabs-section{max-width:1280px;margin:0 auto;padding:0 24px 20px}
+    .tabs-bar{display:flex;gap:0;max-width:520px;border:2px solid var(--red-dark);overflow:hidden;margin-bottom:0}
+    .tab-btn{flex:1;background:none;border:none;border-right:2px solid var(--red-dark);cursor:pointer;
+      font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;
+      letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);
+      padding:12px 0;transition:all .2s}
+    .tab-btn:last-child{border-right:none}
+    .tab-btn.active{background:var(--red);color:#fff}
+    .tab-btn:hover:not(.active){background:rgba(192,57,43,.15);color:#fff}
+
+    /* INTERINO SWITCH */
+    .interino-bar{display:flex;align-items:center;gap:12px;padding:14px 0 20px;
+      border-bottom:1px solid rgba(192,57,43,.15);margin-bottom:32px}
+    .interino-bar span{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;
+      letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
+    .switch{position:relative;width:44px;height:24px;flex-shrink:0}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;inset:0;background:#2a0808;border:1px solid rgba(192,57,43,.4);
+      border-radius:24px;cursor:pointer;transition:.3s}
+    .slider:before{content:'';position:absolute;width:18px;height:18px;left:2px;bottom:2px;
+      background:var(--text-muted);border-radius:50%;transition:.3s}
+    input:checked+.slider{background:var(--interino);border-color:var(--interino-light)}
+    input:checked+.slider:before{transform:translateX(20px);background:#fff}
+    .interino-note{font-family:'Barlow',sans-serif;font-size:12px;color:var(--interino-light);
+      display:none;padding:8px 14px;background:rgba(123,94,167,.1);
+      border:1px solid rgba(123,94,167,.25);border-radius:2px;margin-top:6px}
+    .interino-note.visible{display:block}
+
+    /* MAIN */
+    .main-wrap{max-width:1280px;margin:0 auto;padding:0 24px 80px}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+
+    /* DIVISION BLOCK */
+    .division-block{margin-bottom:56px}
+    .division-label{display:flex;align-items:center;gap:16px;margin-bottom:20px;
+      padding-bottom:12px;border-bottom:2px solid var(--red-dark)}
+    .division-label h2{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;
+      text-transform:uppercase;letter-spacing:.1em;color:#fff}
+    .division-label .div-weight{font-family:'Barlow Condensed',sans-serif;font-size:14px;
+      font-weight:600;color:var(--text-muted);letter-spacing:.1em}
+
+    /* TIMELINE HORIZONTAL */
+    .timeline{display:flex;flex-direction:row;gap:0;overflow-x:auto;padding-bottom:8px;
+      scrollbar-width:thin;scrollbar-color:var(--red-dark) transparent}
+    .timeline::-webkit-scrollbar{height:4px}
+    .timeline::-webkit-scrollbar-track{background:transparent}
+    .timeline::-webkit-scrollbar-thumb{background:var(--red-dark);border-radius:2px}
+
+    /* REIGN CARD */
+    .reign{flex:0 0 220px;background:var(--card-bg);border:1px solid var(--card-border);
+      position:relative;transition:border-color .2s,transform .2s}
+    .reign:hover{border-color:rgba(192,57,43,.6);transform:translateY(-3px)}
+    .reign+.reign{border-left:none}
+    .reign.current{border-color:var(--gold-dim);background:linear-gradient(160deg,#1e120a,#1a0a0a)}
+    .reign.current:hover{border-color:var(--gold)}
+    .reign.interino-card{border-color:rgba(123,94,167,.35);background:linear-gradient(160deg,#140a1e,#1a0a0a)}
+    .reign.interino-card:hover{border-color:var(--interino)}
+    .reign.hidden{display:none}
+
+    /* REIGN TOP BAR */
+    .reign-bar{height:4px;background:var(--red-dark)}
+    .reign.current .reign-bar{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+    .reign.interino-card .reign-bar{background:linear-gradient(90deg,var(--interino),var(--interino-light))}
+
+    /* REIGN CONTENT */
+    .reign-inner{padding:16px}
+    .reign-status{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:800;
+      letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+    .reign.current .reign-status{color:var(--gold-light)}
+    .reign.interino-card .reign-status{color:var(--interino-light)}
+    .reign:not(.current):not(.interino-card) .reign-status{color:var(--text-muted)}
+
+    .reign-flag{font-size:20px;margin-bottom:6px;line-height:1}
+    .reign-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;
+      text-transform:uppercase;letter-spacing:.07em;color:#fff;margin-bottom:4px;line-height:1.1}
+    .reign-period{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
+      color:var(--text-muted);margin-bottom:10px;letter-spacing:.04em}
+
+    /* DEFESAS */
+    .reign-photo{width:100%;aspect-ratio:3/4;background:rgba(0,0,0,.35);
+      border:1px dashed rgba(255,255,255,.12);margin:10px 0;
+      display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+    .reign-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+    .reign-photo .photo-hint{font-family:'Barlow Condensed',sans-serif;font-size:10px;
+      font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.2);
+      text-align:center;padding:8px;pointer-events:none;position:absolute}
+    .reign.current .reign-photo{border-color:rgba(212,175,55,.2)}
+    .reign.interino-card .reign-photo{border-color:rgba(123,94,167,.2)}
+    .reign-defenses{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;
+      padding:8px;background:rgba(0,0,0,.25);border-left:2px solid var(--red-dark)}
+    .reign.current .reign-defenses{border-left-color:var(--gold-dim)}
+    .reign.interino-card .reign-defenses{border-left-color:var(--interino)}
+    .def-row{display:flex;justify-content:space-between;align-items:center}
+    .def-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;
+      letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+    .def-val{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;
+      letter-spacing:.04em}
+    .def-total{color:#fff}
+    .def-wins{color:#4CAF82}
+    .def-losses{color:var(--red-light)}
+
+    .reign-note{font-size:12px;color:var(--text-muted);line-height:1.45;
+      border-top:1px solid rgba(255,255,255,.06);padding-top:8px;margin-top:2px}
+
+    @media(max-width:900px){.nav-links{display:none}.hamburger{display:block}}
+    @media(max-width:600px){.reign{flex:0 0 180px}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown">
+      <li class="has-dropdown">
+        <a href="atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="rankings.html">Rankings e Campeões</a>
+          <a href="campeoes.html">Histórico de Campeões</a>
+          <a href="lendas.html">Lendas do UFC</a>
+          <a href="todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="artes-marciais.html">Estilos</a></li>
+      <li><a href="index.html" class="nav-logo-btn"><div class="logo-ph"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li><a href="ufc.html">UFC</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+      <li><button class="nav-search-btn">&#9906;</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="atletas.html">Atletas</a>
+  <a href="rankings.html" style="padding-left:36px;font-size:15px">↳ Rankings e Campeões</a>
+  <a href="campeoes.html" style="padding-left:36px;font-size:15px">↳ Histórico de Campeões</a>
+  <a href="lendas.html" style="padding-left:36px;font-size:15px">↳ Lendas</a>
+  <a href="todos-atletas.html" style="padding-left:36px;font-size:15px">↳ Todos os Lutadores</a>
+  <a href="artes-marciais.html">Estilos</a>
+  <a href="index.html">Início</a>
+  <a href="ufc.html">UFC</a>
+  <a href="noticias.html">Notícias</a>
+  <a href="sobre.html">Sobre Nós</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <h1>Histórico de Campeões</h1>
+  <p>A genealogia completa dos cinturões do UFC. De 1993 até hoje.</p>
+</section>
+
+<!-- TABS + CONTROLES -->
+<div class="tabs-section">
+  <div class="tabs-bar">
+    <button class="tab-btn active" data-tab="masc">Masculino</button>
+    <button class="tab-btn" data-tab="fem">Feminino</button>
+    <button class="tab-btn" data-tab="bmf">Linha BMF</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- ═══ TAB MASCULINO ═══ -->
+  <div class="tab-panel active" id="tab-masc">
+    <div class="interino-bar">
+      <label class="switch">
+        <input type="checkbox" id="switchInterinoMasc" onchange="toggleInterino('masc',this)">
+        <span class="slider"></span>
+      </label>
+      <span>Ver apenas cinturões interinos</span>
+    </div>
+    <div id="interino-note-masc" class="interino-note">
+      ⚡ Exibindo apenas reinados <strong>interinos</strong> — campeões que disputaram a unificação e perderam.
+    </div>
+    <div id="grid-masc"></div>
+    <div id="grid-masc-int" style="display:none"></div>
+  </div>
+
+  <!-- ═══ TAB FEMININO ═══ -->
+  <div class="tab-panel" id="tab-fem">
+    <div class="interino-bar">
+      <label class="switch">
+        <input type="checkbox" id="switchInterinoFem" onchange="toggleInterino('fem',this)">
+        <span class="slider"></span>
+      </label>
+      <span>Ver apenas cinturões interinos</span>
+    </div>
+    <div id="interino-note-fem" class="interino-note">
+      ⚡ Exibindo apenas reinados <strong>interinos</strong> — campeãs que disputaram a unificação e perderam.
+    </div>
+    <div id="grid-fem"></div>
+    <div id="grid-fem-int" style="display:none"></div>
+  </div>
+
+  <!-- ═══ TAB BMF ═══ -->
+  <div class="tab-panel" id="tab-bmf">
+    <div id="grid-bmf"></div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#0a0404;border-top:1px solid rgba(192,57,43,.2);padding:40px 32px 24px">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px">
+    <div><h4 style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--red-light);margin-bottom:14px">Muito Murro Aqui</h4><p style="font-size:14px;color:var(--text-muted)">O maior hub de MMA em Português Brasileiro.</p></div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--red-light);margin-bottom:14px">Atletas</h4>
+      <a href="rankings.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Rankings e Campeões</a>
+      <a href="campeoes.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Histórico de Campeões</a>
+      <a href="lendas.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Lendas do UFC</a>
+      <a href="todos-atletas.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Todos os Lutadores</a>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--red-light);margin-bottom:14px">Conteúdo</h4>
+      <a href="ufc.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Sobre o UFC</a>
+      <a href="artes-marciais.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Estilos de Luta</a>
+      <a href="noticias.html" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Notícias</a>
+    </div>
+    <div>
+      <h4 style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--red-light);margin-bottom:14px">Links</h4>
+      <a href="https://ufc.com.br" target="_blank" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">UFC Oficial</a>
+      <a href="https://ge.globo.com/combate/" target="_blank" style="font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px">Combate</a>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <p style="font-size:12px;color:var(--text-muted)">© 2026 Muito Murro Aqui. Conteúdo baseado em fontes oficiais.</p>
+  </div>
+</footer>
+
+<script>
+/* ──────────────────────────────────────────
+   DADOS: {n: nome, f: flag emoji, p: período,
+           d: defesas totais, dw: defesas ganhas,
+           note: descrição, current: bool, interino: bool}
+─────────────────────────────────────────── */
+const DIVS_MASC = [
+  { div:'Peso-Pesado', weight:'265 LBS', reigns:[
+    {n:'Tom Aspinall',       f:'🇬🇧', p:'2025 — Atual', d:1,  dw:1, current:true,  note:'Assumiu o posto de campeão linear após a aposentadoria de Jon Jones.'},
+    {n:'Jon Jones',          f:'🇺🇸', p:'2023 — 2025',  d:2,  dw:2, note:'Subiu de categoria e conquistou o cinturão vago contra Ciryl Gane.'},
+    {n:'Francis Ngannou',    f:'🇨🇲', p:'2021 — 2023',  d:1,  dw:1, note:'O nocauteador mais temido da história recente.'},
+    {n:'Daniel Cormier',     f:'🇺🇸', p:'2018 — 2019',  d:2,  dw:2, note:'Tornou-se campeão simultâneo (Meio-Pesado e Pesado).'},
+    {n:'Stipe Miocic',       f:'🇺🇸', p:'2016–18 / 2019–21', d:5, dw:4, note:'Recordista de defesas consecutivas na história da categoria.'},
+    {n:'Fabricio Werdum',    f:'🇧🇷', p:'2015 — 2016',  d:1,  dw:0, note:'Finalizou Velasquez para unificar o título.'},
+    {n:'Junior dos Santos',  f:'🇧🇷', p:'2011 — 2012',  d:1,  dw:1, note:'Conquistou o título no primeiro evento do UFC na TV aberta americana (FOX).'},
+    {n:'Cain Velasquez',     f:'🇺🇸', p:'2010–11 / 2012–15', d:3, dw:3, note:'Conhecido pelo fôlego interminável para um peso pesado.'},
+    {n:'Brock Lesnar',       f:'🇺🇸', p:'2008 — 2010',  d:2,  dw:1, note:'O astro do WWE que provou seu valor no MMA real.'},
+    {n:'Frank Mir',          f:'🇺🇸', p:'2004 — 2005',  d:1,  dw:0, note:'Especialista em finalizações — perdeu o título para Andrei Arlovski.'},
+    {n:'Kevin Randleman',    f:'🇺🇸', p:'1999 — 2000',  d:1,  dw:1, note:'O "Monster" era conhecido por sua força física.'},
+    {n:'Randy Couture',      f:'🇺🇸', p:'1997 / 2000–02 / 07–08', d:3, dw:2, note:'Primeiro "vovô" campeão. Três reinados no pesado.'},
+    {n:'Mark Coleman',       f:'🇺🇸', p:'1997',         d:0,  dw:0, note:'Primeiro campeão da história do Peso Pesado e lenda do wrestling.'},
+  ]},
+  { div:'Meio-Pesado', weight:'205 LBS', reigns:[
+    {n:'Alex Pereira',       f:'🇧🇷', p:'2023 — Atual', d:5,  dw:4, current:true,  note:'Conquistou o título vago; reconquistou em 2025 após breve perda para Ankalaev.'},
+    {n:'Glover Teixeira',    f:'🇧🇷', p:'2021 — 2022',  d:1,  dw:0, note:'Tornou-se o campeão mais velho a conquistar o primeiro título (42 anos).'},
+    {n:'Jan Blachowicz',     f:'🇵🇱', p:'2020 — 2021',  d:1,  dw:1, note:'O "Poder Polonês" chocou ao vencer o cinturão vago.'},
+    {n:'Daniel Cormier',     f:'🇺🇸', p:'2015 — 2018',  d:3,  dw:3, note:'Assumiu o trono durante os afastamentos de Jones.'},
+    {n:'Jon Jones',          f:'🇺🇸', p:'2011–15 / 2018–20', d:11, dw:11, note:'Nunca perdeu o título em luta. Considerado por muitos o GOAT.'},
+    {n:'Maurício Shogun',    f:'🇧🇷', p:'2010 — 2011',  d:0,  dw:0, note:'Nocauteou Lyoto na revanche épica do UFC 128.'},
+    {n:'Lyoto Machida',      f:'🇧🇷', p:'2009 — 2010',  d:1,  dw:1, note:'Trouxe a "Era Machida" com seu karatê elusivo.'},
+    {n:'Quinton Rampage',    f:'🇺🇸', p:'2007 — 2008',  d:1,  dw:1, note:'Unificou os títulos do UFC e PRIDE.'},
+    {n:'Chuck Liddell',      f:'🇺🇸', p:'2005 — 2007',  d:3,  dw:2, note:'O "Iceman" popularizou a categoria com seus nocautes.'},
+    {n:'Vitor Belfort',      f:'🇧🇷', p:'2004',         d:0,  dw:0, note:'O "Fenômeno" venceu Couture no UFC 46.'},
+    {n:'Randy Couture',      f:'🇺🇸', p:'2003 / 2007–08', d:2, dw:1, note:'Único a ser campeão do Meio-Pesado em várias fases diferentes.'},
+    {n:'Tito Ortiz',         f:'🇺🇸', p:'2000 — 2003',  d:5,  dw:5, note:'Uma das primeiras grandes estrelas da organização.'},
+    {n:'Frank Shamrock',     f:'🇺🇸', p:'1997 — 1999',  d:3,  dw:3, note:'Primeiro campeão do Meio-Pesado, na época chamado de Peso Médio.'},
+  ]},
+  { div:'Peso-Médio', weight:'185 LBS', reigns:[
+    {n:'Khamzat Chimaev',    f:'🇸🇪', p:'2025 — Atual', d:0,  dw:0, current:true,  note:'Conquistou o cinturão em agosto de 2025 vencendo Du Plessis.'},
+    {n:'Dricus Du Plessis',  f:'🇿🇦', p:'2024 — 2025',  d:2,  dw:1, note:'Primeiro sul-africano campeão do UFC.'},
+    {n:'Sean Strickland',    f:'🇺🇸', p:'2023 — 2024',  d:0,  dw:0, note:'Venceu Adesanya em uma das maiores surpresas recentes do UFC.'},
+    {n:'Alex Pereira',       f:'🇧🇷', p:'2022 — 2023',  d:1,  dw:1, note:'Venceu seu maior rival Adesanya para conquistar o título.'},
+    {n:'Israel Adesanya',    f:'🇳🇿', p:'2019–22 / 2023', d:7, dw:6, note:'Dominou a divisão com trocação técnica. Dois reinados distintos.'},
+    {n:'Robert Whittaker',   f:'🇦🇺', p:'2017 — 2019',  d:2,  dw:2, note:'Promovido a campeão linear após GSP vagar o título.'},
+    {n:'Michael Bisping',    f:'🇬🇧', p:'2016 — 2017',  d:1,  dw:1, note:'Venceu Rockhold com pouco tempo de preparação — maior zebra da época.'},
+    {n:'Luke Rockhold',      f:'🇺🇸', p:'2015 — 2016',  d:1,  dw:1, note:'Venceu Weidman em performance dominante.'},
+    {n:'Chris Weidman',      f:'🇺🇸', p:'2013 — 2015',  d:3,  dw:3, note:'O homem que finalmente destronou Anderson Silva.'},
+    {n:'Anderson Silva',     f:'🇧🇷', p:'2006 — 2013',  d:10, dw:10, note:'O "Spider": maior reinado (2.457 dias) e recorde de 10 defesas consecutivas.'},
+    {n:'Rich Franklin',      f:'🇺🇸', p:'2005 — 2006',  d:2,  dw:2, note:'Consolidou a categoria antes da Era Anderson.'},
+    {n:'Murilo Bustamante',  f:'🇧🇷', p:'2002',         d:1,  dw:1, note:'Primeiro brasileiro campeão da divisão.'},
+  ]},
+  { div:'Meio-Médio', weight:'170 LBS', reigns:[
+    {n:'Islam Makhachev',    f:'🇷🇺', p:'2025 — Atual', d:1,  dw:1, current:true,  note:'Subiu de categoria e conquistou o segundo cinturão no UFC 322.'},
+    {n:'Jack Della Maddalena',f:'🇦🇺',p:'2025',         d:0,  dw:0, note:'Conquistou o título em maio de 2025. Reinado breve.'},
+    {n:'Belal Muhammad',     f:'🇵🇸', p:'2024 — 2025',  d:1,  dw:0, note:'Venceu Edwards no UFC 304.'},
+    {n:'Leon Edwards',       f:'🇬🇧', p:'2022 — 2024',  d:2,  dw:1, note:'Chocou o mundo com nocaute no último minuto sobre Usman.'},
+    {n:'Kamaru Usman',       f:'🇳🇬', p:'2019 — 2022',  d:5,  dw:5, note:'O "Pesadelo Nigeriano" — sequência quase perfeita de defesas.'},
+    {n:'Tyron Woodley',      f:'🇺🇸', p:'2016 — 2019',  d:4,  dw:3, note:'Dominou com wrestling e poder de nocaute.'},
+    {n:'Robbie Lawler',      f:'🇺🇸', p:'2014 — 2016',  d:4,  dw:3, note:'Conhecido por lutas épicas e defesas brutais.'},
+    {n:'Johny Hendricks',    f:'🇺🇸', p:'2014',         d:1,  dw:0, note:'Venceu Robbie Lawler pelo título vago.'},
+    {n:'Matt Serra',         f:'🇺🇸', p:'2007',         d:0,  dw:0, note:'Protagonizou uma das maiores zebras da história ao vencer GSP.'},
+    {n:'Georges St-Pierre',  f:'🇨🇦', p:'2006–07 / 2008–13', d:9, dw:9, note:'Considerado o maior meio-médio de todos os tempos.'},
+    {n:'BJ Penn',            f:'🇺🇸', p:'2004',         d:0,  dw:0, note:'Venceu Hughes, mas foi destituído ao sair para lutar em outro evento.'},
+    {n:'Matt Hughes',        f:'🇺🇸', p:'2001–04 / 2004–06', d:7, dw:7, note:'Um dos maiores da história, dois reinados dominantes.'},
+    {n:'Carlos Newton',      f:'🇨🇦', p:'2001',         d:0,  dw:0, note:'Venceu Miletich no UFC 31.'},
+    {n:'Pat Miletich',       f:'🇺🇸', p:'1998 — 2001',  d:4,  dw:4, note:'Primeiro campeão da categoria.'},
+  ]},
+  { div:'Peso-Leve', weight:'155 LBS', reigns:[
+    {n:'Ilia Topuria',       f:'🇬🇪', p:'2025 — Atual', d:1,  dw:1, current:true,  note:'Venceu Islam Makhachev para se tornar campeão em duas categorias.'},
+    {n:'Islam Makhachev',    f:'🇷🇺', p:'2022 — 2025',  d:4,  dw:4, note:'Sucessor de Khabib. Dominou com força e grappling.'},
+    {n:'Charles Oliveira',   f:'🇧🇷', p:'2021 — 2022',  d:3,  dw:3, note:'O maior finalizador do UFC. Perdeu o título na balança.'},
+    {n:'Khabib Nurmagomedov',f:'🦅',  p:'2018 — 2020',  d:3,  dw:3, note:'Aposentou-se invicto. Reinado mais dominante da divisão.'},
+    {n:'Conor McGregor',     f:'🇮🇪', p:'2016 — 2018',  d:0,  dw:0, note:'Primeiro a ostentar dois cinturões simultaneamente.'},
+    {n:'Rafael dos Anjos',   f:'🇧🇷', p:'2015 — 2016',  d:2,  dw:2, note:'Venceu Pettis em performance histórica para o Brasil.'},
+    {n:'Anthony Pettis',     f:'🇺🇸', p:'2013 — 2015',  d:2,  dw:1, note:'Famoso pelo "Showtime Kick" que lhe deu o título interim.'},
+    {n:'Frankie Edgar',      f:'🇺🇸', p:'2010 — 2012',  d:4,  dw:2, note:'Superou adversários muito maiores com heart e movimento.'},
+    {n:'BJ Penn',            f:'🇺🇸', p:'2008 — 2010',  d:4,  dw:3, note:'Lenda que dominou duas categorias diferentes.'},
+    {n:'Jens Pulver',        f:'🇺🇸', p:'2001 — 2002',  d:2,  dw:2, note:'Primeiro campeão da história do Peso Leve no UFC.'},
+  ]},
+  { div:'Peso-Pena', weight:'145 LBS', reigns:[
+    {n:'Alexander Volkanovski',f:'🇦🇺',p:'2025 — Atual',d:1, dw:1, current:true,  note:'Conquistou o título vago contra Diego Lopes no UFC 314. Segundo reinado.'},
+    {n:'Ilia Topuria',       f:'🇬🇪', p:'2024 — 2025',  d:0,  dw:0, note:'Nocauteou Volkanovski no UFC 298. Vagou o título para subir ao peso-leve.'},
+    {n:'Alexander Volkanovski',f:'🇦🇺',p:'2019 — 2024', d:5, dw:5, note:'Venceu Holloway no UFC 245 e defendeu 5 vezes consecutivas.'},
+    {n:'Max Holloway',       f:'🇺🇸', p:'2017 — 2019',  d:3,  dw:3, note:'Venceu Aldo no Brasil e unificou os títulos.'},
+    {n:'José Aldo',          f:'🇧🇷', p:'2016 — 2017',  d:0,  dw:0, note:'Promovido a campeão linear após McGregor subir de categoria.'},
+    {n:'Conor McGregor',     f:'🇮🇪', p:'2015 — 2016',  d:0,  dw:0, note:'Nocauteou Aldo em 13 segundos — o KO mais rápido em disputa de título.'},
+    {n:'José Aldo (1º)',     f:'🇧🇷', p:'2010 — 2015',  d:7,  dw:7, note:'Primeiro campeão do Peso-Pena no UFC. 7 defesas consecutivas.'},
+  ]},
+  { div:'Peso-Galo', weight:'135 LBS', reigns:[
+    {n:'Petr Yan',           f:'🇷🇺', p:'2025 — Atual', d:0,  dw:0, current:true,  note:'Recuperou o título vencendo Merab Dvalishvili em janeiro de 2025.'},
+    {n:'Merab Dvalishvili',  f:'🇬🇪', p:'2024 — 2025',  d:1,  dw:0, note:'Venceu Sean O\'Malley no UFC 306.'},
+    {n:"Sean O'Malley",      f:'🇺🇸', p:'2023 — 2024',  d:1,  dw:1, note:'Nocauteou Aljamain Sterling no UFC 292.'},
+    {n:'Aljamain Sterling',  f:'🇺🇸', p:'2021 — 2023',  d:3,  dw:2, note:'Venceu Petr Yan (DQ) e defendeu o título 3 vezes.'},
+    {n:'Petr Yan (1º)',      f:'🇷🇺', p:'2020 — 2021',  d:1,  dw:0, note:'Venceu José Aldo pelo título vago no UFC 251.'},
+    {n:'Henry Cejudo',       f:'🥇',  p:'2019 — 2020',  d:2,  dw:2, note:'"Champ-Champ". Vagou o título ao se aposentar.'},
+    {n:'TJ Dillashaw (2º)',  f:'🇺🇸', p:'2017 — 2019',  d:2,  dw:1, note:'Venceu Cody Garbrandt no UFC 217.'},
+    {n:'Cody Garbrandt',     f:'🇺🇸', p:'2016 — 2017',  d:0,  dw:0, note:'Venceu Cruz em performance magistral no UFC 207.'},
+    {n:'Dominick Cruz (2º)', f:'🇺🇸', p:'2016',         d:1,  dw:1, note:'Retornou de lesões para vencer Dillashaw.'},
+    {n:'Renan Barão',        f:'🇧🇷', p:'2014',         d:1,  dw:0, note:'Promovido a campeão linear após longo interinato.'},
+    {n:'Dominick Cruz (1º)', f:'🇺🇸', p:'2010 — 2014',  d:4,  dw:4, note:'Primeiro campeão Peso-Galo do UFC.'},
+  ]},
+  { div:'Peso-Mosca', weight:'125 LBS', reigns:[
+    {n:'Alexandre Pantoja',  f:'🇧🇷', p:'2023 — Atual', d:3,  dw:3, current:true,  note:'Terceiro campeão brasileiro do Peso-Mosca. Título conquistado no UFC 290.'},
+    {n:'Brandon Moreno',     f:'🇲🇽', p:'2021–22 / 2023', d:2, dw:1, note:'Dois reinados. Protagonizou a trilogia épica com Figgy.'},
+    {n:'Deiveson Figueiredo',f:'🇧🇷', p:'2020–21 / 2022–23',d:5,dw:3,note:'Dois reinados. Lutou 4x com Moreno; perdeu e reconquistou.'},
+    {n:'Joseph Benavidez',   f:'🇺🇸', p:'2019 (interino)',d:0,dw:0, note:'Campeão interino enquanto Figueiredo não havia defendido.'},
+    {n:'Henry Cejudo',       f:'🥇',  p:'2018 — 2019',  d:1,  dw:1, note:'Venceu TJ Dillashaw para o título unificado e vagou para subir de categoria.'},
+    {n:'Demetrious Johnson', f:'🇺🇸', p:'2012 — 2018',  d:11, dw:11, note:'"Mighty Mouse" — maior sequência de defesas do UFC (11). Record absoluto.'},
+    {n:'Joseph Benavidez',   f:'🇺🇸', p:'2012 (camp. vago)',d:0,dw:0,note:'Perdeu para Johnson na luta pelo título inaugural.'},
+  ]},
+];
+
+const DIVS_FEM = [
+  { div:'Peso-Palha', weight:'115 LBS', reigns:[
+    {n:'Mackenzie Dern',     f:'🇺🇸', p:'2025 — Atual', d:0,  dw:0, current:true,  note:'Conquistou o cinturão vago contra Zhang Weili no UFC 312.'},
+    {n:'Zhang Weili',        f:'🇨🇳', p:'2023 — 2025',  d:3,  dw:3, note:'Segundo reinado de Weili. Venceu Andrade para o cinturão vago.'},
+    {n:'Carla Esparza',      f:'🇺🇸', p:'2022 — 2023',  d:0,  dw:0, note:'Venceu Rose Namajunas numa das lutas mais lentas da história do UFC.'},
+    {n:'Rose Namajunas (2º)',f:'🇺🇸', p:'2021 — 2022',  d:1,  dw:1, note:'Recuperou o título vencendo Weili no UFC 261 com um KO surpreendente.'},
+    {n:'Zhang Weili (1ª)',   f:'🇨🇳', p:'2019 — 2021',  d:1,  dw:1, note:'Primeira campeã chinesa do UFC. Nocauteou Andrade em 42 segundos.'},
+    {n:'Rose Namajunas (1ª)',f:'🇺🇸', p:'2017 — 2019',  d:1,  dw:1, note:'"Thug Rose" arrasou Joanna no UFC 217 com um KO histórico.'},
+    {n:'Joanna Jędrzejczyk', f:'🇵🇱', p:'2015 — 2017',  d:5,  dw:5, note:'Domínio absoluto. 5 defesas consecutivas com destaque técnico.'},
+    {n:'Carla Esparza (1ª)', f:'🇺🇸', p:'2014 — 2015',  d:0,  dw:0, note:'Primeira campeã do Peso-Palha do UFC.'},
+  ]},
+  { div:'Peso-Mosca Fem.', weight:'125 LBS', reigns:[
+    {n:'Valentina Shevchenko',f:'🇰🇬',p:'2018 — Atual', d:7,  dw:6, current:true,  note:'Uma das mais dominantes da história. Perdeu uma vez (Grasso) e reconquistou.'},
+    {n:'Nicco Montaño',      f:'🇺🇸', p:'2017 — 2018',  d:0,  dw:0, note:'Primeira campeã da divisão. Perdeu o título por motivos médicos.'},
+  ],
+   reigns_interino:[
+    {n:'Valentina Shevchenko',f:'🇰🇬',p:'2018 (interino)',d:1,dw:1,interino:true,note:'Cinturão interino enquanto Nicco Montaño estava afastada.'},
+    {n:'Alexa Grasso',       f:'🇲🇽', p:'2023 (interino)',d:1,dw:0,interino:true,note:'Venceu Shevchenko pelo cinturão unificado; após empate, o cinturão foi dividido.'},
+  ]},
+  { div:'Peso-Galo Fem.', weight:'135 LBS', reigns:[
+    {n:'Kayla Harrison',     f:'🇺🇸', p:'2025 — Atual', d:0,  dw:0, current:true,  note:'Venceu Julianna Peña para conquistar o cinturão inaugural da categoria.'},
+    {n:'Julianna Peña',      f:'🇺🇸', p:'2021 — 2023 / 2024', d:2, dw:1, note:'Dois reinados. Chocou Nunes no UFC 269.'},
+    {n:'Amanda Nunes',       f:'🇧🇷', p:'2016 — 2021 / 2023–24',d:8,dw:8, note:'"The Lioness" — a maior campeã feminina da história do UFC. Dois cinturões.'},
+    {n:'Miesha Tate',        f:'🇺🇸', p:'2016',         d:0,  dw:0, note:'Venceu Holly Holm com finalização no 5º round.'},
+    {n:'Holly Holm',         f:'🇺🇸', p:'2015 — 2016',  d:0,  dw:0, note:'Nocauteou Ronda Rousey — um dos maiores choques do esporte.'},
+    {n:'Ronda Rousey',       f:'🇺🇸', p:'2012 — 2015',  d:6,  dw:6, note:'A pioneira. Unificou os títulos e foi a face da divisão feminina no MMA.'},
+  ]},
+];
+
+const DIV_BMF = [
+  { div:'Linha BMF', weight:'(Não oficial)', reigns:[
+    {n:'Justin Gaethje',     f:'🇺🇸', p:'2023 — Atual', d:0,  dw:0, current:true,  note:'Venceu Dustin Poirier no UFC 291 para recuperar o cinturão BMF.'},
+    {n:'Dustin Poirier',     f:'🇺🇸', p:'2021 — 2023',  d:0,  dw:0, note:'Venceu Conor McGregor 2x e conquistou o BMF no UFC 257/258.'},
+    {n:'Jorge Masvidal',     f:'🇺🇸', p:'2019 — 2021',  d:0,  dw:0, note:'Primeiro campeão BMF. Venceu Nate Diaz no UFC 244 em Nova York.'},
+  ]},
+];
+
+/* ── RENDER ── */
+function getSlug(name){
+  return 'atletas/' + name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-').replace(/[^\w-]/g, '') + '.html';
+}
+
+function reignCard(r){
+  const isInterino = r.interino || false;
+  const cls = r.current ? 'current' : (isInterino ? 'interino-card' : '');
+  const intClass = isInterino ? 'interino-card' : '';
+  let statusText = r.current ? '✦ ATUAL CAMPEÃO' : (isInterino ? '⚡ INTERINO' : 'EX-CAMPEÃO');
+  const defWins = r.dw || 0;
+  const defTotal = r.d || 0;
+  const defLosses = defTotal - defWins;
+  return `
+    <a href="${getSlug(r.n)}" class="reign ${cls}" style="text-decoration:none">
+      <div class="reign-bar"></div>
+      <div class="reign-inner">
+        <div class="reign-status">${statusText}</div>
+        <div class="reign-flag">${r.f}</div>
+        <div class="reign-name">${r.n}</div>
+        <div class="reign-period">${r.p}</div>
+        <div class="reign-photo">
+          ${r.img ? '<img src="'+r.img+'" alt="'+r.n+'">' : '<span class="photo-hint">foto</span>'}
+        </div>
+        <div class="reign-defenses">
+          <div class="def-row">
+            <span class="def-label">Defesas</span>
+            <span class="def-val def-total">${defTotal}</span>
+          </div>
+          <div class="def-row">
+            <span class="def-label">✓ Vitórias</span>
+            <span class="def-val def-wins">${defWins}</span>
+          </div>
+          ${defLosses>0?'<div class="def-row"><span class="def-label">✗ Derrotas</span><span class="def-val def-losses">'+defLosses+'</span></div>':''}
+        </div>
+        <div class="reign-note">${r.note}</div>
+      </div>
+    </a>`;
+}
+
+function buildDivBlock(div){
+  const allReigns = div.reigns || [];
+  const interinos = div.reigns_interino || [];
+  const allCards = [...allReigns, ...interinos.map(r=>({...r,interino:true}))];
+  return `
+    <div class="division-block">
+      <div class="division-label">
+        <div class="div-weight">${div.weight}</div>
+        <h2>${div.div}</h2>
+      </div>
+      <div class="timeline">${allCards.map(reignCard).join('')}</div>
+    </div>`;
+}
+
+/* ── INTERINOS MASCULINOS ── */
+const INTERINOS_MASC = [
+  { div:'Peso-Pesado', weight:'265 LBS', reigns:[
+    {n:'Interim – Sem registro histórico de interino nesta categoria',f:'—',p:'—',d:0,dw:0,interino:true,note:'O Peso-Pesado raramente usou o mecanismo de cinturão interino.'},
+  ]},
+  { div:'Meio-Pesado', weight:'205 LBS', reigns:[
+    {n:'Glover Teixeira',    f:'🇧🇷',p:'2021 (interino)',d:0,dw:0,interino:true,note:'Disputou o cinturão interino enquanto Jones estava afastado. Conquistou o título unificado derrotando Blachowicz.'},
+    {n:'Volkan Oezdemir',    f:'🇨🇭',p:'2017 (interino)',d:0,dw:0,interino:true,note:'Campeão interino. Perdeu a unificação para Daniel Cormier no UFC 220.'},
+  ]},
+  { div:'Peso-Médio', weight:'185 LBS', reigns:[
+    {n:'Luke Rockhold',      f:'🇺🇸',p:'2015 (interino)',d:0,dw:0,interino:true,note:'Venceu o interino contra Michael Bisping. Unificou vencendo Weidman.'},
+    {n:'Yoel Romero',        f:'🇨🇺',p:'2017 (interino)',d:0,dw:0,interino:true,note:'Campeão interino — perdeu a unificação para Robert Whittaker (perdeu o peso).'},
+  ]},
+  { div:'Meio-Médio', weight:'170 LBS', reigns:[
+    {n:'Carlos Condit',      f:'🇺🇸',p:'2011 (interino)',d:0,dw:0,interino:true,note:'Venceu o interino contra Nick Diaz. Perdeu a unificação para Georges St-Pierre no UFC 154.'},
+    {n:'Johny Hendricks',    f:'🇺🇸',p:'2013 (interino)',d:0,dw:0,interino:true,note:'Campeão interino. Perdeu a unificação para GSP na primeira tentativa (julgamento controverso), ganhou depois com o cinturão vago.'},
+  ]},
+  { div:'Peso-Leve', weight:'155 LBS', reigns:[
+    {n:'Anthony Pettis',     f:'🇺🇸',p:'2011 (interino)',d:0,dw:0,interino:true,note:'Venceu o interino com o famoso "Showtime Kick". Unificou o título ao vencer Frankie Edgar.'},
+    {n:'Justin Gaethje',     f:'🇺🇸',p:'2020 (interino)',d:0,dw:0,interino:true,note:'Campeão interino — perdeu a unificação para Khabib Nurmagomedov no UFC 254.'},
+    {n:'Justin Gaethje',     f:'🇺🇸',p:'2025 (interino)',d:0,dw:0,interino:true,note:'Segundo interino de Gaethje. Disputará a unificação com Ilia Topuria.'},
+  ]},
+  { div:'Peso-Pena', weight:'145 LBS', reigns:[
+    {n:'Chad Mendes',        f:'🇺🇸',p:'2015 (interino)',d:0,dw:0,interino:true,note:'Campeão interino — perdeu a unificação para Conor McGregor no UFC 189.'},
+    {n:'Brian Ortega',       f:'🇺🇸',p:'2018 (interino)',d:0,dw:0,interino:true,note:'Disputou a unificação contra Holloway; foi parado no 4º round.'},
+  ]},
+  { div:'Peso-Galo', weight:'135 LBS', reigns:[
+    {n:'Renan Barão',        f:'🇧🇷',p:'2012–14 (interino)',d:4,dw:4,interino:true,note:'Um dos reinados interinos mais longos. 4 defesas como interino. Promovido a campeão linear após a aposentadoria de Cruz.'},
+    {n:'TJ Dillashaw',       f:'🇺🇸',p:'2016 (interino)',d:0,dw:0,interino:true,note:'Perdeu o título para Dominick Cruz; em seguida disputou e venceu o interino contra Raphael Assunção mas não chegou a defendê-lo antes da unificação.'},
+  ]},
+  { div:'Peso-Mosca', weight:'125 LBS', reigns:[
+    {n:'Joseph Benavidez',   f:'🇺🇸',p:'2019 (interino)',d:0,dw:0,interino:true,note:'Venceu Sergio Pettis pelo interino. Perdeu a unificação para Deiveson Figueiredo 2x.'},
+    {n:'Brandon Royval',     f:'🇺🇸',p:'2024 (interino)',d:0,dw:0,interino:true,note:'Campeão interino. Perdeu a unificação para Alexandre Pantoja no UFC 310.'},
+  ]},
+];
+
+const INTERINOS_FEM = [
+  { div:'Peso-Palha', weight:'115 LBS', reigns:[
+    {n:'Claudia Gadelha',    f:'🇧🇷',p:'2016 (interino)',d:0,dw:0,interino:true,note:'Disputou o interino contra Karolina Kowalkiewicz; perdeu por decisão unânime.'},
+    {n:'Jessica Penne',      f:'🇺🇸',p:'2015 (interino)',d:0,dw:0,interino:true,note:'Campeã interina por curto período; lesão impediu a unificação.'},
+  ]},
+  { div:'Peso-Mosca Fem.', weight:'125 LBS', reigns:[
+    {n:'Valentina Shevchenko',f:'🇰🇬',p:'2018 (interino)',d:1,dw:1,interino:true,note:'Fez 1 defesa do interino. Unificou vencendo Nicco Montaño (lesionada), tornando-se campeã linear.'},
+    {n:'Alexa Grasso',       f:'🇲🇽',p:'2023 (interino)',d:1,dw:0,interino:true,note:'Venceu Shevchenko pelo interino (técnico). Após empate na revanche, cada uma ficou com um cinturão até resolução.'},
+  ]},
+  { div:'Peso-Galo Fem.', weight:'135 LBS', reigns:[
+    {n:'Holly Holm',         f:'🇺🇸',p:'2016 (interino)',d:0,dw:0,interino:true,note:'Disputou o interino enquanto Ronda Rousey estava afastada. Perdeu para Miesha Tate na disputa do título unificado.'},
+    {n:'Raquel Pennington',  f:'🇺🇸',p:'2022 (interino)',d:0,dw:0,interino:true,note:'Campeã interina. Perdeu a unificação para Julianna Peña no UFC 277.'},
+  ]},
+];
+
+/* ── BUILDS SEPARADOS ── */
+function buildInterinoView(divs){
+  var filtered = divs.filter(function(d){ return d.reigns && d.reigns.length > 0; });
+  if(!filtered.length) return '<p style="color:var(--text-muted);font-size:14px;padding:32px 0">Nenhum cinturão interino registrado.</p>';
+  return filtered.map(function(div){
+    var rows = div.reigns.map(function(r){ return reignCard(Object.assign({},r,{interino:true})); }).join('');
+    return '<div class="division-block">' +
+      '<div class="division-label">' +
+        '<div class="div-weight">' + div.weight + '</div>' +
+        '<h2>' + div.div + '</h2>' +
+      '</div>' +
+      '<div class="timeline">' + rows + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+
+document.getElementById('grid-masc').innerHTML     = DIVS_MASC.map(buildDivBlock).join('');
+document.getElementById('grid-masc-int').innerHTML = buildInterinoView(INTERINOS_MASC);
+document.getElementById('grid-fem').innerHTML      = DIVS_FEM.map(buildDivBlock).join('');
+document.getElementById('grid-fem-int').innerHTML  = buildInterinoView(INTERINOS_FEM);
+document.getElementById('grid-bmf').innerHTML      = DIV_BMF.map(buildDivBlock).join('');
+
+window.addEventListener('scroll',function(){
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>40);
+});
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+}); // end DOMContentLoaded
+
+function toggleInterino(gender, cb){
+  var normal = document.getElementById('grid-'+gender);
+  var ints   = document.getElementById('grid-'+gender+'-int');
+  var note   = document.getElementById('interino-note-'+gender);
+  if(cb.checked){
+    normal.style.display = 'none';
+    ints.style.display   = 'block';
+    note.classList.add('visible');
+  } else {
+    normal.style.display = 'block';
+    ints.style.display   = 'none';
+    note.classList.remove('visible');
+  }
+}
+</script>
+</body>
+</html>

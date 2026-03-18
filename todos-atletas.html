@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todos os Atletas — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    :root{--red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;--gold:#D4A017;--gold-light:#F0C040;--card-bg:#1e0e0e;--card-border:rgba(192,57,43,0.3);--text:#e8e0e0;--text-muted:#a09090;--nav-h:70px}
+
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;background:rgba(15,8,8,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(192,57,43,.2);display:flex;align-items:center;justify-content:center}
+    .navbar.scrolled{background:var(--red)}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .nav-links>li>a.active{color:var(--gold-light)}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;background:#1a0808;border-top:3px solid var(--red);min-width:210px;flex-direction:column;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;padding:13px 20px!important;height:auto!important;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .nav-logo-btn{margin:0 10px;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-placeholder{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+    .logo-placeholder span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);display:flex;align-items:center;color:#fff;position:absolute;right:32px;transition:opacity .2s}
+    .nav-search-btn:hover{opacity:.7}
+    .nav-search-btn svg{width:20px;height:20px}
+    .nav-hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;position:absolute;right:16px}
+    .nav-hamburger svg{width:26px;height:26px}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#1a0808;z-index:998;flex-direction:column;border-top:2px solid var(--red)}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:15px 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .mobile-menu a:hover{background:var(--red)}
+
+    /* HEADER */
+    .page-header{margin-top:var(--nav-h);padding:40px 24px 28px;background:linear-gradient(to bottom,#2a0808,#0f0808)}
+    .page-header-inner{max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px}
+    .ph-left .label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--red-light);margin-bottom:6px}
+    .ph-left h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,5vw,60px);font-weight:900;text-transform:uppercase;color:#fff;line-height:.9}
+
+    /* FILTER BAR */
+    .filter-bar{background:#110909;border-bottom:2px solid rgba(192,57,43,.18);padding:0 24px;position:sticky;top:var(--nav-h);z-index:100;overflow-x:auto}
+    .filter-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:0;min-width:max-content}
+    .filter-btn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);background:none;border:none;padding:14px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap;margin-bottom:-2px}
+    .filter-btn:hover{color:#fff}
+    .filter-btn.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+
+    /* GRID */
+    .athletes-wrap{padding:36px 24px 60px;max-width:1280px;margin:0 auto}
+    .athletes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+    @media(max-width:1100px){.athletes-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:720px){.athletes-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:420px){.athletes-grid{grid-template-columns:1fr}}
+
+    .athlete-card{background:var(--card-bg);border:1px solid var(--card-border);display:flex;align-items:center;gap:12px;padding:12px 14px;transition:background .15s,border-color .15s;position:relative}
+    .athlete-card:hover{background:#261010;border-color:rgba(192,57,43,.55)}
+    .athlete-photo{width:56px;height:56px;border-radius:4px;background:linear-gradient(135deg,#2a0808,#1a0404);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;opacity:.5}
+    .athlete-photo img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:1}
+    .athlete-info{flex:1;min-width:0}
+    .athlete-flag{font-size:14px;margin-bottom:2px}
+    .athlete-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .athlete-div{font-size:11px;color:var(--text-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .athlete-record{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text-muted);flex-shrink:0}
+    .champ-badge{position:absolute;top:6px;right:8px;font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.3);padding:2px 6px}
+
+    .load-more{display:block;margin:28px auto 0;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);background:none;border:1px solid rgba(255,255,255,.15);padding:12px 32px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+    .load-more:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+    /* SEARCH */
+    .search-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(8,3,3,.97);align-items:flex-start;justify-content:center;padding-top:130px}
+    .search-overlay.open{display:flex}
+    .search-wrap{width:100%;max-width:620px;padding:0 24px}
+    .search-input{width:100%;font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;background:transparent;border:none;border-bottom:2px solid var(--red);color:#fff;padding:12px 0;outline:none}
+    .search-input::placeholder{color:rgba(255,255,255,.25)}
+    .search-close{position:fixed;top:28px;right:32px;background:none;border:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:36px;line-height:1}
+    .search-close:hover{color:#fff}
+
+    /* FOOTER */
+    footer{background:#0a0505;border-top:1px solid rgba(192,57,43,.22);padding:56px 24px 28px}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+    .footer-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:2px}
+    .footer-name span{color:var(--red-light)}
+    .footer-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+    .footer-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:250px}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red-light);margin-bottom:16px}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .footer-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
+    .footer-links a:hover{color:#fff}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    .footer-copy{font-size:12px;color:var(--text-muted)}
+    .footer-tagline{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+
+    @media(max-width:860px){.nav-links{display:none!important}.nav-search-btn{right:52px}.nav-hamburger{display:flex}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown"><a href="atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="rankings.html">Rankings &amp; Campeões</a>
+          <a href="campeoes.html">Histórico de Campeões</a>
+          <a href="lendas.html">Lendas do UFC</a>
+          <a href="todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="artes-marciais.html">Estilos</a></li>
+      <li><a href="index.html" class="nav-logo-btn"><div class="logo-placeholder"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li><a href="ufc.html">UFC</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+    </ul>
+    <button class="nav-search-btn" onclick="openSearch()" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-hamburger" onclick="toggleMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="atletas.html">Atletas</a>
+  <a href="rankings.html" style="padding-left:48px;font-size:14px">↳ Rankings</a>
+  <a href="campeoes.html" style="padding-left:48px;font-size:14px">↳ Histórico</a>
+  <a href="lendas.html" style="padding-left:48px;font-size:14px">↳ Lendas</a>
+  <a href="artes-marciais.html">Estilos</a>
+  <a href="ufc.html">UFC</a><a href="noticias.html">Notícias</a><a href="sobre.html">Sobre Nós</a>
+</div>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="ph-left">
+      <div class="label">Diretório</div>
+      <h1>Todos os Atletas</h1>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-btn active" data-div="all" onclick="filterDiv(this,'all')">Todas as Divisões</button>
+    <button class="filter-btn" data-div="Pesado" onclick="filterDiv(this,'Pesado')">Pesado</button>
+    <button class="filter-btn" data-div="Meio-Pesado" onclick="filterDiv(this,'Meio-Pesado')">Meio-Pesado</button>
+    <button class="filter-btn" data-div="Médio" onclick="filterDiv(this,'Médio')">Médio</button>
+    <button class="filter-btn" data-div="Meio-Médio" onclick="filterDiv(this,'Meio-Médio')">Meio-Médio</button>
+    <button class="filter-btn" data-div="Leve" onclick="filterDiv(this,'Leve')">Leve</button>
+    <button class="filter-btn" data-div="Pena" onclick="filterDiv(this,'Pena')">Pena</button>
+    <button class="filter-btn" data-div="Galo" onclick="filterDiv(this,'Galo')">Galo</button>
+    <button class="filter-btn" data-div="Mosca" onclick="filterDiv(this,'Mosca')">Mosca</button>
+    <button class="filter-btn" data-div="Feminino" onclick="filterDiv(this,'Feminino')">Feminino</button>
+  </div>
+</div>
+
+<div class="athletes-wrap">
+  <div class="athletes-grid" id="athletesGrid"></div>
+  <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Carregar Mais Lutadores</button>
+</div>
+
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()">✕</button>
+  <div class="search-wrap"><input class="search-input" id="searchInput" type="text" placeholder="Buscar atleta..."/></div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-name">Muito <span>Murro</span> Aqui</div><div class="footer-tag">M · M · A</div><p class="footer-desc">O hub definitivo de MMA e UFC em português.</p></div>
+      <div><div class="footer-col-title">Atletas</div><ul class="footer-links"><li><a href="atletas.html">Atletas Hub</a></li><li><a href="rankings.html">Rankings</a></li><li><a href="campeoes.html">Histórico</a></li><li><a href="lendas.html">Lendas</a></li></ul></div>
+      <div><div class="footer-col-title">UFC</div><ul class="footer-links"><li><a href="ufc.html">O que é o UFC?</a></li><li><a href="ufc.html#divisoes">Divisões</a></li><li><a href="ufc.html#regras">Regras</a></li></ul></div>
+      <div><div class="footer-col-title">Conteúdo</div><ul class="footer-links"><li><a href="artes-marciais.html">Artes Marciais</a></li><li><a href="noticias.html">Notícias</a></li><li><a href="sobre.html">Sobre Nós</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2025 Muito Murro Aqui.</div><div class="footer-tagline">⚡ Feito com paixão pelo esporte mais emocionante do mundo</div></div>
+  </div>
+</footer>
+
+<script>
+const ATHLETES = [
+  {flag:'🇷🇺',name:'Islam Makhachev',div:'Leve',rec:'28-1-0',champ:true,href:'atletas/islam-makhachev.html'},
+  {flag:'🇺🇸',name:'Jon Jones',div:'Pesado',rec:'27-1-0',champ:true,href:'#'},
+  {flag:'🇧🇷',name:'Alex Pereira',div:'Meio-Pesado',rec:'13-2-0',champ:true,href:'#'},
+  {flag:'🇿🇦',name:'Dricus Du Plessis',div:'Médio',rec:'22-2-0',champ:true,href:'#'},
+  {flag:'🇺🇸',name:'Belal Muhammad',div:'Meio-Médio',rec:'24-3-0',champ:true,href:'#'},
+  {flag:'🇧🇷',name:'Alexandre Pantoja',div:'Mosca',rec:'28-6-0',champ:true,href:'#'},
+  {flag:'🇬🇪',name:'Merab Dvalishvili',div:'Galo',rec:'18-4-0',champ:true,href:'#'},
+  {flag:'🇨🇳',name:'Zhang Weili',div:'Feminino',rec:'25-3-0',champ:true,href:'#'},
+  {flag:'🇰🇬',name:'Valentina Shevchenko',div:'Feminino',rec:'24-4-1',champ:false,href:'#'},
+  {flag:'🇬🇧',name:'Leon Edwards',div:'Meio-Médio',rec:'22-4-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Charles Oliveira',div:'Leve',rec:'34-10-0',champ:false,href:'#'},
+  {flag:'🇦🇺',name:'Alexander Volkanovski',div:'Pena',rec:'26-4-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Max Holloway',div:'Pena',rec:'26-8-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Sean Strickland',div:'Médio',rec:'29-6-0',champ:false,href:'#'},
+  {flag:'🇳🇿',name:'Israel Adesanya',div:'Médio',rec:'24-4-0',champ:false,href:'#'},
+  {flag:'🇰🇿',name:'Shavkat Rakhmonov',div:'Meio-Médio',rec:'18-0-0',champ:false,href:'#'},
+  {flag:'🇳🇬',name:'Kamaru Usman',div:'Meio-Médio',rec:'20-4-0',champ:false,href:'#'},
+  {flag:'🇦🇲',name:'Arman Tsarukyan',div:'Leve',rec:'22-3-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Justin Gaethje',div:'Leve',rec:'25-5-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Dustin Poirier',div:'Leve',rec:'30-9-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Michael Chandler',div:'Leve',rec:'23-8-0',champ:false,href:'#'},
+  {flag:'🇦🇺',name:'Robert Whittaker',div:'Médio',rec:'27-8-0',champ:false,href:'#'},
+  {flag:'🇷🇺',name:'Khamzat Chimaev',div:'Médio',rec:'14-0-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Paulo Costa',div:'Médio',rec:'14-4-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Caio Borralho',div:'Médio',rec:'17-1-0',champ:false,href:'#'},
+  {flag:'🇷🇺',name:'Magomed Ankalaev',div:'Meio-Pesado',rec:'19-1-1',champ:false,href:'#'},
+  {flag:'🇨🇿',name:'Jiri Prochazka',div:'Meio-Pesado',rec:'30-5-1',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Jamahal Hill',div:'Meio-Pesado',rec:'12-2-0',champ:false,href:'#'},
+  {flag:'🇬🇧',name:'Tom Aspinall',div:'Pesado',rec:'15-3-0',champ:false,href:'#'},
+  {flag:'🇫🇷',name:'Ciryl Gane',div:'Pesado',rec:'12-2-0',champ:false,href:'#'},
+  {flag:'🇷🇺',name:'Sergei Pavlovich',div:'Pesado',rec:'18-3-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Curtis Blaydes',div:'Pesado',rec:'18-5-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Jailton Almeida',div:'Pesado',rec:'21-3-0',champ:false,href:'#'},
+  {flag:'🇬🇪',name:'Ilia Topuria',div:'Pena',rec:'16-0-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Diego Lopes',div:'Pena',rec:'26-6-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Sean O\'Malley',div:'Galo',rec:'18-2-0',champ:false,href:'#'},
+  {flag:'🇷🇺',name:'Petr Yan',div:'Galo',rec:'17-5-0',champ:false,href:'#'},
+  {flag:'🇷🇺',name:'Umar Nurmagomedov',div:'Galo',rec:'18-0-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Deiveson Figueiredo',div:'Galo',rec:'24-3-1',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'José Aldo',div:'Galo',rec:'32-9-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Brandon Moreno',div:'Mosca',rec:'22-8-2',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Brandon Royval',div:'Mosca',rec:'17-7-0',champ:false,href:'#'},
+  {flag:'🇯🇵',name:'Tatsuro Taira',div:'Mosca',rec:'17-0-0',champ:false,href:'#'},
+  {flag:'🇲🇽',name:'Alexa Grasso',div:'Feminino',rec:'16-4-1',champ:false,href:'#'},
+  {flag:'🇫🇷',name:'Manon Fiorot',div:'Feminino',rec:'12-1-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Erin Blanchfield',div:'Feminino',rec:'12-2-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Tatiana Suarez',div:'Feminino',rec:'11-0-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Julianna Peña',div:'Feminino',rec:'12-5-0',champ:false,href:'#'},
+  {flag:'🇺🇸',name:'Raquel Pennington',div:'Feminino',rec:'16-9-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Virna Jandiroba',div:'Feminino',rec:'21-3-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Jéssica Andrade',div:'Feminino',rec:'26-12-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Iasmin Lucindo',div:'Feminino',rec:'17-5-0',champ:false,href:'#'},
+  {flag:'🇧🇷',name:'Natalia Silva',div:'Feminino',rec:'18-5-1',champ:false,href:'#'},
+];
+
+const PAGE = 24;
+let visible = PAGE;
+let currentFilter = 'all';
+
+function divMatch(athlete, filter){
+  if(filter==='all') return true;
+  if(filter==='Feminino') return athlete.div==='Feminino';
+  return athlete.div.includes(filter);
+}
+
+function renderGrid(){
+  const filtered = ATHLETES.filter(a=>divMatch(a,currentFilter));
+  const shown = filtered.slice(0,visible);
+  document.getElementById('athletesGrid').innerHTML = shown.map(a=>`
+    <a href="${a.href === '#' ? 'atletas/' + a.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-').replace(/[^\w-]/g, '') + '.html' : a.href}" class="athlete-card">
+      <div class="athlete-photo">🥊</div>
+      <div class="athlete-info">
+        <div class="athlete-flag">${a.flag}</div>
+        <div class="athlete-name">${a.name}</div>
+        <div class="athlete-div">${a.div} · ${a.rec}</div>
+      </div>
+      ${a.champ ? '<span class="champ-badge">Campeão</span>' : ''}
+    </a>`).join('');
+  document.getElementById('loadMoreBtn').style.display = visible >= filtered.length ? 'none' : 'block';
+}
+
+function filterDiv(btn, div){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = div;
+  visible = PAGE;
+  renderGrid();
+}
+
+function loadMore(){ visible += PAGE; renderGrid(); }
+
+renderGrid();
+
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>50),{passive:true});
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function openSearch(){document.getElementById('searchOverlay').classList.add('open');setTimeout(()=>document.getElementById('searchInput').focus(),60)}
+function closeSearch(){document.getElementById('searchOverlay').classList.remove('open')}
+document.getElementById('searchOverlay').addEventListener('click',function(e){if(e.target===this)closeSearch()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});
+</script>
+</body>
+</html>

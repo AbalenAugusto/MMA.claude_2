@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Judô no MMA | Muito Murro Aqui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+:root{--red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;--wine:#3D0B0B;--gold:#D4AF37;--black:#0f0808;--card-bg:#1e0e0e;--card-border:rgba(192,57,43,0.3);--text:#e8e0e0;--text-muted:#a09090;--nav-h:70px}
+.navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;background:rgba(15,8,8,0.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(192,57,43,0.2);display:flex;align-items:center;justify-content:center}
+.nav-inner{width:100%;max-width:1280px;padding:0 32px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav-links{display:flex;align-items:center;list-style:none}
+.nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+.nav-links>li>a:hover{opacity:.75}
+.nav-links>li>a.active{color:var(--red-light)}
+.has-dropdown{position:relative}
+.has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;background:#1a0808;border-top:3px solid var(--red);min-width:210px;flex-direction:column;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+.has-dropdown:hover .dropdown{display:flex}
+.dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;padding:13px 20px!important;height:auto!important;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+.dropdown a:hover{background:var(--red);color:#fff!important}
+.nav-logo-btn{margin:0 10px;flex-shrink:0;display:flex;align-items:center;transition:transform .2s}
+.nav-logo-btn:hover{transform:scale(1.06)}
+.logo-ph{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+.logo-ph span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+.nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);display:flex;align-items:center;color:#fff;transition:opacity .2s;position:absolute;right:32px}
+.nav-search-btn:hover{opacity:.7}
+.nav-search-btn svg{width:20px;height:20px}
+.nav-hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;padding:8px;position:absolute;right:16px}
+.nav-hamburger svg{width:26px;height:26px}
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#1a0808;z-index:998;flex-direction:column;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:15px 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+.mobile-menu a:hover{background:var(--red)}
+.page-hero{margin-top:var(--nav-h);background:linear-gradient(to bottom,#3D0B0B 0%,#1a0505 55%,#0f0808 100%);padding:80px 24px 64px;position:relative;overflow:hidden}
+.hero-back{display:inline-flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:28px;transition:color .2s}
+.hero-back:hover{color:#fff}
+.hero-back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5}
+.hero-inner{max-width:900px;margin:0 auto}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--red-light);margin-bottom:10px}
+.hero-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(60px,10vw,110px);font-weight:900;text-transform:uppercase;letter-spacing:.02em;color:#fff;line-height:.88;margin-bottom:14px}
+.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.hero-desc{font-size:16px;color:var(--text-muted);line-height:1.75;max-width:680px}
+.content-wrap{max-width:900px;margin:0 auto;padding:64px 24px 100px}
+.section-block{margin-bottom:64px}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--red-light);margin-bottom:8px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,4vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#fff;border-left:4px solid var(--red);padding-left:18px;line-height:1.05;margin-bottom:24px}
+.sec-text{font-size:16px;color:var(--text-muted);line-height:1.8}
+.sec-text p{margin-bottom:16px}
+.sec-text p:last-child{margin-bottom:0}
+.sec-text strong{color:#fff}
+.divider{border:none;border-top:1px solid rgba(192,57,43,.2);margin:56px 0}
+.fed-box{background:var(--card-bg);border:1px solid var(--card-border);border-left:4px solid var(--red);padding:20px 24px;font-size:14px;color:var(--text-muted);line-height:1.7}
+.fed-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red-light);margin-bottom:8px}
+.mestres-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+@media(max-width:720px){.mestres-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:400px){.mestres-grid{grid-template-columns:1fr}}
+.mestre-card{background:var(--card-bg);border:1px solid var(--card-border);padding:18px 14px;text-align:center;transition:border-color .2s}
+.mestre-card:hover{border-color:rgba(192,57,43,.6)}
+.mestre-flag{font-size:22px;margin-bottom:8px}
+.mestre-name{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;color:#fff;margin-bottom:4px;line-height:1.2}
+.mestre-role{font-size:11px;color:var(--text-muted);line-height:1.4}
+.nav-estilos{background:#1a0808;border-top:1px solid rgba(192,57,43,.15);border-bottom:1px solid rgba(192,57,43,.15);padding:16px 24px;overflow-x:auto}
+.nav-estilos-inner{max-width:900px;margin:0 auto;display:flex;gap:0;align-items:center;min-width:max-content}
+.ne-item{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);padding:8px 16px;transition:color .2s;white-space:nowrap}
+.ne-item:hover{color:#fff}
+.ne-item.current{color:var(--red-light);border-bottom:2px solid var(--red)}
+footer{background:#0a0505;border-top:1px solid rgba(192,57,43,.22);padding:48px 24px 24px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+.footer-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:2px}
+.footer-name span{color:var(--red-light)}
+.footer-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.footer-desc{font-size:13px;color:var(--text-muted);line-height:1.65;max-width:240px}
+.footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red-light);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:var(--text-muted);transition:color .15s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-copy,.footer-tagline{font-size:12px;color:var(--text-muted)}
+@media(max-width:860px){.nav-links{display:none!important}.nav-hamburger{display:flex}.nav-search-btn{right:52px}}
+.hero-sub{color:#3b82f6}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown">
+        <a href="../atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="../atletas.html">Hub de Atletas</a>
+          <a href="../campeoes.html">Histórico de Campeões</a>
+          <a href="../lendas.html">Lendas do UFC</a>
+          <a href="../todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="../artes-marciais.html" class="active">Estilos</a></li>
+      <li><a href="../index.html" class="nav-logo-btn"><div class="logo-ph"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li><a href="../ufc.html">UFC</a></li>
+      <li><a href="../noticias.html">Notícias</a></li>
+      <li><a href="../sobre.html">Sobre Nós</a></li>
+    </ul>
+    <button class="nav-search-btn" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-hamburger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mm">
+  <a href="../atletas.html">Atletas</a>
+  <a href="../artes-marciais.html" style="color:var(--red-light)">Estilos</a>
+  <a href="../ufc.html">UFC</a>
+  <a href="../noticias.html">Notícias</a>
+  <a href="../sobre.html">Sobre Nós</a>
+</div>
+<div class="nav-estilos"><div class="nav-estilos-inner"><a href="bjj.html" class="ne-item">BJJ</a><a href="muay-thai.html" class="ne-item">Muay Thai</a><a href="wrestling.html" class="ne-item">Wrestling</a><a href="boxe.html" class="ne-item">Boxe</a><a href="sambo.html" class="ne-item">Sambo</a><a href="judo.html" class="ne-item current">Judô</a><a href="kickboxing.html" class="ne-item">Kickboxing</a><a href="luta-livre.html" class="ne-item">Luta Livre</a><a href="capoeira.html" class="ne-item">Capoeira</a><a href="karate.html" class="ne-item">Karatê</a></div></div>
+<div class="page-hero">
+  <div class="hero-inner">
+    <a href="../artes-marciais.html" class="hero-back"><svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg> Todos os Estilos</a>
+    <div class="hero-tag">Arte do Equilíbrio e Projeção</div>
+    <div class="hero-name">Judô</div>
+    <div class="hero-sub">Arremessos que Mudam o Destino de Lutas</div>
+    <p class="hero-desc">Criado em 1882 pelo professor japonês Jigoro Kano, o judô nasceu como uma reforma educacional e filosófica das tradições do jiu-jitsu samurai. Kano não queria apenas criar um sistema de combate — queria uma pedagogia completa que desenvolvesse corpo, mente e caráter. O princípio central do judô é "Seiryoku Zenyo, Jita Kyoei": máxima eficiência com mínimo esforço, benefício mútuo.</p>
+  </div>
+</div>
+
+<div class="content-wrap">
+
+  <div class="section-block">
+    <div class="sec-label">📚 História e Filosofia</div>
+    <div class="sec-title">Origem e Legado</div>
+    <div class="sec-text"><p>Criado em 1882 pelo professor japonês Jigoro Kano, o judô nasceu como uma reforma educacional e filosófica das tradições do jiu-jitsu samurai. Kano não queria apenas criar um sistema de combate — queria uma pedagogia completa que desenvolvesse corpo, mente e caráter. O princípio central do judô é "Seiryoku Zenyo, Jita Kyoei": máxima eficiência com mínimo esforço, benefício mútuo.</p><p>A arte foi a primeira a ser incluída nos Jogos Olímpicos como esporte de combate (Tóquio 1964), o que criou uma infraestrutura global de treinamento e competição de alto nível sem precedentes. O resultado foi gerações de atletas altamente técnicos em arremessos e ne-waza (trabalho no solo).</p><p>A chegada do judô ao MMA foi discreta mas devastadora. Ronda Rousey foi a primeira a mostrar ao mundo que arremessos de judô executados com velocidade olímpica eram armas de nocaute legítimas dentro do octógono. A queda em si — quando executada com o peso e momentum corretos — é capaz de encerrar uma luta antes mesmo de qualquer trabalho de finalização.</p></div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section-block">
+    <div class="sec-label">⚔️ Mecânica no Octógono</div>
+    <div class="sec-title">Como Funciona na Gaiola</div>
+    <div class="sec-text"><p>O diferencial técnico do judô no MMA está na velocidade e no peso das projeções. Enquanto o wrestling frequentemente busca controlar o adversário gradualmente, o judô aposta no uchi-mata (golpe interno de coxa), o o-goshi (arremesso de quadril) e o seoi-nage (arremesso de ombro) — movimentos que usam a inércia do oponente para criar impactos violentos com o solo.</p><p>A "kumi-kata" — a batalha pelo grip antes de qualquer projeção — é a fase mais estudada do judô de elite e se traduz perfeitamente para o clinch do MMA, onde o controle de punhos e pescoço determina quem executa e quem é executado.</p><p>O "ne-waza" do judô inclui estrangulamentos e chaves articulares de alta eficiência executados com velocidade de transição superior ao BJJ convencional — o judoca não precisa estabelecer guard: entra diretamente para a finalização durante a própria queda. Ronda Rousey venceu 6 de suas primeiras 7 lutas no UFC em menos de 1 minuto cada, exclusivamente por esse mecanismo.</p></div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section-block">
+    <div class="sec-label">🏛️ Federações e Organizações</div>
+    <div class="sec-title">Órgãos Oficiais</div>
+    <div class="fed-box">
+      <div class="fed-label">Principais Federações</div>
+      IJF (International Judo Federation — órgão olímpico oficial), Comitê Olímpico Internacional, CBJ (Confederação Brasileira de Judô) e federações nacionais em mais de 200 países.
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <div class="section-block">
+    <div class="sec-label">🥋 Mestres Históricos</div>
+    <div class="sec-title">Grandes Representantes no MMA</div>
+    <div class="mestres-grid"><div class="mestre-card"><div class="mestre-flag">🇺🇸</div><div class="mestre-name">Ronda Rousey</div><div class="mestre-role">A Primeira Grande Campeã do MMA Feminino</div></div><div class="mestre-card"><div class="mestre-flag">🇸🇪</div><div class="mestre-name">Alexander Gustafsson</div><div class="mestre-role">O Judô Nórdico no Peso-Semipesado</div></div><div class="mestre-card"><div class="mestre-flag">🇷🇸</div><div class="mestre-name">Stipe Miocic</div><div class="mestre-role">Base de Judô no Maior Campeão Peso-Pesado</div></div><div class="mestre-card"><div class="mestre-flag">🇧🇷</div><div class="mestre-name">Rodrigo Minotauro</div><div class="mestre-role">Lenda que Uniu BJJ e Judô</div></div><div class="mestre-card"><div class="mestre-flag">🇯🇵</div><div class="mestre-name">Shinya Aoki</div><div class="mestre-role">Maestria em Transições Judô-Grappling</div></div></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><div class="footer-name">Muito <span>Murro</span> Aqui</div><div class="footer-tag">M · M · A</div><p class="footer-desc">O hub definitivo de MMA e UFC em português.</p></div>
+      <div><div class="footer-col-title">Atletas</div><ul class="footer-links"><li><a href="../rankings.html">Rankings e Campeões</a></li><li><a href="../campeoes.html">Histórico de Campeões</a></li><li><a href="../lendas.html">Lendas do UFC</a></li><li><a href="../todos-atletas.html">Todos os Lutadores</a></li></ul></div>
+      <div><div class="footer-col-title">Estilos</div><ul class="footer-links"><li><a href="bjj.html">Jiu-Jitsu Brasileiro</a></li><li><a href="muay-thai.html">Muay Thai</a></li><li><a href="wrestling.html">Wrestling</a></li><li><a href="../artes-marciais.html">Ver Todos</a></li></ul></div>
+      <div><div class="footer-col-title">Conteúdo</div><ul class="footer-links"><li><a href="../artes-marciais.html">Artes Marciais</a></li><li><a href="../noticias.html">Notícias</a></li><li><a href="../sobre.html">Sobre Nós</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2026 Muito Murro Aqui. Conteúdo educacional e informativo.</div><div class="footer-tagline">⚡ Feito com paixão pelo esporte mais emocionante do mundo</div></div>
+  </div>
+</footer>
+</body>
+</html>

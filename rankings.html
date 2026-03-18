@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rankings e Campeões — Muito Murro Aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Barlow',sans-serif;background:#0f0808;color:#e8e0e0;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    :root{
+      --red:#C0392B;--red-dark:#8B1A11;--red-light:#E74C3C;
+      --wine:#3D0B0B;--black:#0f0808;--card-bg:#1a0a0a;
+      --card-border:rgba(192,57,43,0.25);--text:#e8e0e0;
+      --text-muted:#a09090;--nav-h:70px;
+      --gold:#D4AF37;--gold-light:#F0D060;
+    }
+    /* NAV */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;background:rgba(15,8,8,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(192,57,43,.2);display:flex;align-items:center;justify-content:center;transition:background .3s}
+    .navbar.scrolled{background:#1a0505}
+    .nav-inner{width:100%;max-width:1280px;padding:0 32px;display:flex;align-items:center;justify-content:center;position:relative}
+    .nav-links{display:flex;align-items:center;list-style:none}
+    .nav-links>li>a{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 20px;height:var(--nav-h);display:flex;align-items:center;transition:opacity .2s;white-space:nowrap}
+    .nav-links>li>a:hover{opacity:.75}
+    .nav-links>li>a.active{color:var(--red-light)}
+    .has-dropdown{position:relative}
+    .has-dropdown .dropdown{display:none;position:absolute;top:var(--nav-h);left:0;background:#1a0808;border-top:3px solid var(--red);min-width:220px;flex-direction:column;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.7)}
+    .has-dropdown:hover .dropdown{display:flex}
+    .dropdown a{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)!important;padding:13px 20px!important;height:auto!important;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+    .dropdown a:hover{background:var(--red);color:#fff!important}
+    .dropdown a.active-sub{color:var(--red-light)!important;background:rgba(192,57,43,.15)}
+    .nav-logo-btn{margin:0 10px;flex-shrink:0;display:flex;align-items:center;transition:transform .2s}
+    .nav-logo-btn:hover{transform:scale(1.06)}
+    .logo-ph{height:48px;padding:0 12px;background:var(--red-dark);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+    .logo-ph span{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:#fff;text-align:center;line-height:1.1}
+    .nav-search-btn{background:none;border:none;cursor:pointer;padding:0 16px;height:var(--nav-h);color:#fff;font-size:18px;transition:color .2s;display:flex;align-items:center}
+    .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+    .hamburger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0}
+    .mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;bottom:0;background:#0f0808;z-index:999;overflow-y:auto;flex-direction:column;padding:20px}
+    .mobile-menu.open{display:flex}
+    .mobile-menu a{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .mobile-menu a:hover,.mobile-menu a.active{color:var(--red-light)}
+    /* HERO */
+    .page-hero{margin-top:var(--nav-h);padding:80px 32px 48px;text-align:center;background:linear-gradient(180deg,#2a0808 0%,#0f0808 100%)}
+    .page-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,8vw,90px);font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#fff;text-shadow:0 0 60px rgba(192,57,43,.5)}
+    .page-hero p{color:var(--text-muted);font-size:16px;margin-top:12px}
+    .update-badge{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);padding:6px 14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-light)}
+    /* TABS */
+    .tabs-bar{display:flex;justify-content:center;margin:0 auto 40px;max-width:480px;border:2px solid var(--red-dark);overflow:hidden}
+    .tab-btn{flex:1;background:none;border:none;border-right:2px solid var(--red-dark);cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);padding:12px 0;transition:all .2s}
+    .tab-btn:last-child{border-right:none}
+    .tab-btn.active{background:var(--red);color:#fff}
+    .tab-btn:hover:not(.active){background:rgba(192,57,43,.15);color:#fff}
+    /* LAYOUT */
+    .rankings-wrap{max-width:1280px;margin:0 auto;padding:0 24px 80px}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+    /* GRID */
+    .divisions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:48px}
+    /* CARD */
+    .rank-card{background:var(--card-bg);border:1px solid var(--card-border);overflow:hidden}
+    .rank-card-header{background:linear-gradient(135deg,#2a0808,#1a0a0a);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--red-dark)}
+    .rank-card-header h3{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#fff}
+    .rank-card-header .weight{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--text-muted)}
+    /* CHAMP */
+    .champ-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.03));border-bottom:1px solid rgba(212,175,55,.2)}
+    .champ-badge{width:26px;height:18px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .champ-badge span{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:900;color:#000}
+    .champ-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--gold-light);flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    .champ-record{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--text-muted);white-space:nowrap}
+    /* ATHLETE ROW */
+    .athlete-row{display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s}
+    .athlete-row:hover{background:rgba(192,57,43,.08)}
+    .rank-num{width:18px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text-muted);text-align:center;flex-shrink:0}
+    .fw{width:20px;height:14px;flex-shrink:0;overflow:hidden;display:flex;align-items:center}
+    .fw svg{width:20px;height:14px;display:block}
+    .aname{flex:1;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    .arec{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--text-muted);white-space:nowrap}
+    /* VIEW ALL */
+    .view-full-btn{display:block;width:100%;padding:10px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red-light);background:rgba(192,57,43,.06);border:none;border-top:1px solid rgba(192,57,43,.2);cursor:pointer;transition:background .2s}
+    .view-full-btn:hover{background:rgba(192,57,43,.2);color:#fff}
+    /* P4P */
+    .p4p-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+    .p4p-block{background:var(--card-bg);border:1px solid var(--card-border)}
+    .p4p-header{background:linear-gradient(135deg,var(--wine),#2a0808);padding:16px 24px;border-bottom:2px solid var(--gold)}
+    .p4p-header h2{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--gold)}
+    .p4p-header p{font-size:12px;color:var(--text-muted);margin-top:2px}
+    .p4p-row{display:flex;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s}
+    .p4p-row:hover{background:rgba(192,57,43,.07)}
+    .p4p-num{width:28px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--text-muted);text-align:right;flex-shrink:0}
+    .p4p-fw{width:22px;height:15px;flex-shrink:0;overflow:hidden;display:flex;align-items:center}
+    .p4p-fw svg{width:22px;height:15px;display:block}
+    .p4p-name{flex:1;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+    .p4p-rec{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text-muted)}
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;align-items:center;justify-content:center;padding:20px}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:#1a0808;border:1px solid var(--red-dark);max-width:580px;width:100%;max-height:88vh;overflow-y:auto;animation:fadeUp .25s ease}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .modal-head{background:linear-gradient(135deg,var(--wine),#2a0808);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid var(--red)}
+    .modal-head h2{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#fff}
+    .modal-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;opacity:.7;transition:opacity .2s;line-height:1}
+    .modal-close:hover{opacity:1}
+    .mchamp{display:flex;align-items:center;gap:12px;padding:13px 24px;background:linear-gradient(135deg,rgba(212,175,55,.1),rgba(212,175,55,.04));border-bottom:1px solid rgba(212,175,55,.25)}
+    .mc-badge{background:var(--gold);color:#000;padding:3px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;text-transform:uppercase;flex-shrink:0}
+    .mc-fw{width:24px;height:16px;flex-shrink:0;overflow:hidden;display:flex;align-items:center}
+    .mc-fw svg{width:24px;height:16px;display:block}
+    .mc-name{flex:1;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;color:var(--gold-light)}
+    .mc-rec{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text-muted)}
+    .mrow{display:flex;align-items:center;gap:12px;padding:9px 24px;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s}
+    .mrow:hover{background:rgba(192,57,43,.07)}
+    .mr-num{width:26px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--text-muted);text-align:right;flex-shrink:0}
+    .mr-fw{width:24px;height:16px;flex-shrink:0;overflow:hidden;display:flex;align-items:center}
+    .mr-fw svg{width:24px;height:16px;display:block}
+    .mr-name{flex:1;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+    .mr-rec{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--text-muted)}
+    /* FOOTER */
+    footer{background:#0a0404;border-top:1px solid rgba(192,57,43,.2);padding:40px 32px 24px}
+    .footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+    .footer-col h4{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--red-light);margin-bottom:14px}
+    .footer-col a,.footer-col p{font-size:14px;color:var(--text-muted);display:block;margin-bottom:8px;transition:color .15s}
+    .footer-col a:hover{color:#fff}
+    .footer-bottom{max-width:1280px;margin:32px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .footer-bottom p{font-size:12px;color:var(--text-muted)}
+    @media(max-width:1100px){.divisions-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:900px){.p4p-grid{grid-template-columns:1fr}.nav-links{display:none}.hamburger{display:block}.footer-inner{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.divisions-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li class="has-dropdown">
+      <li class="has-dropdown">
+        <a href="atletas.html">Atletas</a>
+        <div class="dropdown">
+          <a href="rankings.html">Rankings e Campeões</a>
+          <a href="campeoes.html">Histórico de Campeões</a>
+          <a href="lendas.html">Lendas do UFC</a>
+          <a href="todos-atletas.html">Todos os Lutadores</a>
+        </div>
+      </li>
+      <li><a href="artes-marciais.html">Estilos</a></li>
+      <li><a href="index.html" class="nav-logo-btn"><div class="logo-ph"><span>MUITO<br>MURRO<br>AQUI</span></div></a></li>
+      <li><a href="ufc.html">UFC</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li><a href="sobre.html">Sobre Nós</a></li>
+      <li><button class="nav-search-btn">&#9906;</button></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="atletas.html">Atletas</a>
+  <a href="rankings.html" style="padding-left:36px;font-size:15px">↳ Rankings e Campeões</a>
+  <a href="campeoes.html" style="padding-left:36px;font-size:15px">↳ Histórico de Campeões</a>
+  <a href="lendas.html" style="padding-left:36px;font-size:15px">↳ Lendas</a>
+  <a href="todos-atletas.html" style="padding-left:36px;font-size:15px">↳ Todos os Lutadores</a>
+  <a href="artes-marciais.html">Estilos</a>
+  <a href="index.html">Início</a>
+  <a href="ufc.html">UFC</a>
+  <a href="noticias.html">Notícias</a>
+  <a href="sobre.html">Sobre Nós</a>
+</div>
+<!-- HERO -->
+<section class="page-hero">
+  <h1>Rankings e Campeões</h1>
+  <p>A elite absoluta do MMA. Classificação Top 15 oficial do UFC.</p>
+  <div class="update-badge">📅 Atualizado: Março 2026</div>
+</section>
+<!-- MAIN -->
+<div class="rankings-wrap">
+  <div class="tabs-bar">
+    <button class="tab-btn active" data-tab="masculino">Masculino</button>
+    <button class="tab-btn" data-tab="feminino">Feminino</button>
+    <button class="tab-btn" data-tab="p4p">P4P</button>
+  </div>
+  <!-- TAB MASCULINO -->
+  <div class="tab-panel active" id="tab-masculino">
+    <div class="divisions-grid" id="grid-masc"><!-- JS preenche --></div>
+  </div>
+  <!-- TAB FEMININO -->
+  <div class="tab-panel" id="tab-feminino">
+    <div class="divisions-grid" style="grid-template-columns:repeat(3,1fr)" id="grid-fem"><!-- JS preenche --></div>
+  </div>
+  <!-- TAB P4P -->
+  <div class="tab-panel" id="tab-p4p">
+    <div class="p4p-grid" id="grid-p4p"><!-- JS preenche --></div>
+  </div>
+</div>
+<!-- MODAIS (JS gera) -->
+<div id="modals-container"></div>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col"><h4>Muito Murro Aqui</h4><p>O maior hub de MMA em Português Brasileiro.</p></div>
+    <div class="footer-col">
+      <h4>Atletas</h4>
+      <a href="rankings.html">Rankings e Campeões</a>
+      <a href="campeoes.html">Histórico de Campeões</a>
+      <a href="lendas.html">Lendas do UFC</a>
+      <a href="todos-atletas.html">Todos os Lutadores</a>
+    </div>
+    <div class="footer-col">
+      <h4>Conteúdo</h4>
+      <a href="ufc.html">Sobre o UFC</a>
+      <a href="artes-marciais.html">Estilos de Luta</a>
+      <a href="noticias.html">Notícias</a>
+    </div>
+    <div class="footer-col">
+      <h4>Links</h4>
+      <a href="https://ufc.com.br" target="_blank">UFC Oficial</a>
+      <a href="https://ge.globo.com/combate/" target="_blank">Combate</a>
+      <a href="sobre.html">Sobre Nós</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Muito Murro Aqui. Conteúdo baseado em fontes oficiais.</p>
+    <p>Dados: UFC.com.br</p>
+  </div>
+</footer>
+<script>
+/* ── SVG FLAGS ── */
+const F = {
+  BR: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#009C3B"/><polygon points="10,1 19,7 10,13 1,7" fill="#FFDF00"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg>`,
+  RU: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#0039A6"/><rect width="20" height="4.7" fill="#fff"/><rect y="9.3" width="20" height="4.7" fill="#D52B1E"/></svg>`,
+  US: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#B22234"/><rect y="1.1" width="20" height="1.1" fill="#fff"/><rect y="3.3" width="20" height="1.1" fill="#fff"/><rect y="5.5" width="20" height="1.1" fill="#fff"/><rect y="7.7" width="20" height="1.1" fill="#fff"/><rect y="9.9" width="20" height="1.1" fill="#fff"/><rect y="12.1" width="20" height="1.1" fill="#fff"/><rect width="8" height="7" fill="#3C3B6E"/></svg>`,
+  GE: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect x="8.5" width="3" height="14" fill="#FF0000"/><rect y="5.5" width="20" height="3" fill="#FF0000"/></svg>`,
+  AU: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#00008B"/><polygon points="5,0.5 6.3,4.2 9.5,2.3 7.5,5.8 9.5,6.8 5,4.5 0.5,6.8 2.5,5.8 0.5,2.3 3.7,4.2" fill="#fff"/></svg>`,
+  GB: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"/><line x1="0" y1="0" x2="20" y2="14" stroke="#fff" stroke-width="2.8"/><line x1="20" y1="0" x2="0" y2="14" stroke="#fff" stroke-width="2.8"/><line x1="0" y1="0" x2="20" y2="14" stroke="#C8102E" stroke-width="1.8"/><line x1="20" y1="0" x2="0" y2="14" stroke="#C8102E" stroke-width="1.8"/><line x1="10" y1="0" x2="10" y2="14" stroke="#fff" stroke-width="4"/><line x1="0" y1="7" x2="20" y2="7" stroke="#fff" stroke-width="4"/><line x1="10" y1="0" x2="10" y2="14" stroke="#C8102E" stroke-width="2.4"/><line x1="0" y1="7" x2="20" y2="7" stroke="#C8102E" stroke-width="2.4"/></svg>`,
+  MX: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#006847"/><rect x="13.3" width="6.7" height="14" fill="#CE1126"/></svg>`,
+  FR: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#002395"/><rect x="13.3" width="6.7" height="14" fill="#ED2939"/></svg>`,
+  PT: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#FF0000"/><rect width="7" height="14" fill="#006600"/></svg>`,
+  JP: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><circle cx="10" cy="7" r="4" fill="#BC002D"/></svg>`,
+  KG: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#E8112D"/><rect x="7" width="6" height="14" fill="#003DA5"/></svg>`,
+  CN: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#DE2910"/><polygon points="3,1.2 3.8,3.8 1.3,2.1 4.7,2.1 2.2,3.8" fill="#FFDE00"/></svg>`,
+  AM: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#003580"/><rect y="4.7" width="20" height="4.6" fill="#F2A800"/><rect y="9.3" width="20" height="4.7" fill="#D90012"/></svg>`,
+  IE: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#169B62"/><rect x="13.3" width="6.7" height="14" fill="#FF883E"/></svg>`,
+  EC: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#FFD100"/><rect y="4.7" width="20" height="4.6" fill="#003893"/><rect y="9.3" width="20" height="4.7" fill="#CC0001"/></svg>`,
+  NZ: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#00247D"/><polygon points="5,0.5 6.3,4.2 9.5,2.3 7.5,5.8 9.5,6.8 5,4.5 0.5,6.8 2.5,5.8 0.5,2.3 3.7,4.2" fill="#fff"/></svg>`,
+  ZA: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#007A4D"/><rect y="5.2" width="20" height="3.6" fill="#FFB612"/><polygon points="0,0 8,7 0,14" fill="#000"/><polygon points="0,1.5 6.5,7 0,12.5" fill="#DE3831"/></svg>`,
+  SE: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#006AA7"/><rect x="6.5" width="3" height="14" fill="#FECC02"/><rect y="5.5" width="20" height="3" fill="#FECC02"/></svg>`,
+  PL: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#DC143C"/><rect width="20" height="7" fill="#fff"/></svg>`,
+  CZ: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#D7141A"/><rect width="20" height="7" fill="#fff"/><polygon points="0,0 8,7 0,14" fill="#11457E"/></svg>`,
+  UA: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#005BBB"/><rect y="7" width="20" height="7" fill="#FFD500"/></svg>`,
+  KZ: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#00AFCA"/><circle cx="10" cy="7" r="3" fill="#FFD700" opacity=".7"/></svg>`,
+  NG: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect width="6.7" height="14" fill="#008751"/><rect x="13.3" width="6.7" height="14" fill="#008751"/></svg>`,
+  XX: `<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#555"/><text x="10" y="10" text-anchor="middle" fill="#aaa" font-size="8">?</text></svg>`,
+};
+
+/* ── DATA ── */
+const DIVS_MASC = [
+  {id:'mosca-m', name:'Peso-Mosca', weight:'125 LBS',
+   champ:{n:'Joshua Van', f:'NZ', r:'11-2-0'},
+   top5:[
+     {n:'Alexandre Pantoja',f:'BR',r:'29-6-0'},
+     {n:'Manel Kape',f:'PT',r:'19-7-0'},
+     {n:'Tatsuro Taira',f:'JP',r:'17-0-0'},
+     {n:'Brandon Royval',f:'US',r:'18-7-0'},
+     {n:'Kyoji Horiguchi',f:'JP',r:'30-4-0'},
+   ],
+   full:[
+     {n:'Alexandre Pantoja',f:'BR',r:'29-6-0'},{n:'Manel Kape',f:'PT',r:'19-7-0'},
+     {n:'Tatsuro Taira',f:'JP',r:'17-0-0'},{n:'Brandon Royval',f:'US',r:'18-7-0'},
+     {n:'Kyoji Horiguchi',f:'JP',r:'30-4-0'},{n:"Lone'er Kavanagh",f:'XX',r:'12-2-0'},
+     {n:'Amir Albazi',f:'XX',r:'17-1-0'},{n:'Asu Almabayev',f:'KZ',r:'21-2-0'},
+     {n:'Brandon Moreno',f:'MX',r:'22-8-2'},{n:'Alex Perez',f:'US',r:'25-8-0'},
+     {n:'Tim Elliott',f:'US',r:'21-13-1'},{n:'Steve Erceg',f:'AU',r:'12-3-0'},
+     {n:'Tagir Ulanbekov',f:'RU',r:'15-2-0'},{n:'Charles Johnson',f:'US',r:'17-0-0'},
+     {n:'Bruno Silva',f:'BR',r:'14-5-2'},
+   ]
+  },
+  {id:'galo-m', name:'Peso-Galo', weight:'135 LBS',
+   champ:{n:'Petr Yan', f:'RU', r:'17-5-0'},
+   top5:[
+     {n:'Merab Dvalishvili',f:'GE',r:'18-4-0'},
+     {n:'Umar Nurmagomedov',f:'RU',r:'18-0-0'},
+     {n:"Sean O'Malley",f:'US',r:'18-2-0'},
+     {n:'Cory Sandhagen',f:'US',r:'17-5-0'},
+     {n:'Deiveson Figueiredo',f:'BR',r:'24-3-1'},
+   ],
+   full:[
+     {n:'Merab Dvalishvili',f:'GE',r:'18-4-0'},{n:'Umar Nurmagomedov',f:'RU',r:'18-0-0'},
+     {n:"Sean O'Malley",f:'US',r:'18-2-0'},{n:'Cory Sandhagen',f:'US',r:'17-5-0'},
+     {n:'Song Yadong',f:'CN',r:'21-8-1'},{n:'Aiemann Zahabi',f:'GE',r:'12-2-0'},
+     {n:'Deiveson Figueiredo',f:'BR',r:'24-3-1'},{n:'Mario Bautista',f:'MX',r:'15-3-0'},
+     {n:'David Martinez',f:'EC',r:'10-2-0'},{n:'Marlon Vera',f:'EC',r:'23-10-1'},
+     {n:'Payton Talbott',f:'US',r:'11-0-0'},{n:'Vinicius Oliveira',f:'BR',r:'16-2-0'},
+     {n:'Raul Rosas Jr.',f:'MX',r:'10-2-0'},{n:'Montel Jackson',f:'US',r:'12-2-0'},
+     {n:'Farid Basharat',f:'XX',r:'12-1-0'},
+   ]
+  },
+  {id:'pena-m', name:'Peso-Pena', weight:'145 LBS',
+   champ:{n:'A. Volkanovski', f:'AU', r:'27-4-0'},
+   top5:[
+     {n:'Movsar Evloev',f:'RU',r:'18-0-0'},
+     {n:'Diego Lopes',f:'BR',r:'27-6-0'},
+     {n:'Lerone Murphy',f:'GB',r:'14-0-1'},
+     {n:'Yair Rodriguez',f:'MX',r:'19-5-0'},
+     {n:'Aljamain Sterling',f:'US',r:'24-4-0'},
+   ],
+   full:[
+     {n:'Movsar Evloev',f:'RU',r:'18-0-0'},{n:'Diego Lopes',f:'BR',r:'27-6-0'},
+     {n:'Lerone Murphy',f:'GB',r:'14-0-1'},{n:'Yair Rodriguez',f:'MX',r:'19-5-0'},
+     {n:'Aljamain Sterling',f:'US',r:'24-4-0'},{n:'Jean Silva',f:'BR',r:'13-1-0'},
+     {n:'Youssef Zalal',f:'XX',r:'17-6-0'},{n:'Arnold Allen',f:'GB',r:'19-3-0'},
+     {n:'Steve Garcia',f:'US',r:'18-6-0'},{n:'Brian Ortega',f:'US',r:'16-4-0'},
+     {n:'Josh Emmett',f:'US',r:'19-4-0'},{n:'Melquizael Costa',f:'BR',r:'15-3-0'},
+     {n:'Patricio Pitbull',f:'BR',r:'35-5-0'},{n:'Kevin Vallejos',f:'XX',r:'11-0-0'},
+     {n:'David Onama',f:'XX',r:'13-6-0'},
+   ]
+  },
+  {id:'leve-m', name:'Peso-Leve', weight:'155 LBS',
+   champ:{n:'Ilia Topuria', f:'GE', r:'16-0-0'},
+   top5:[
+     {n:'Gaethje (Interino)',f:'US',r:'25-5-0'},
+     {n:'Arman Tsarukyan',f:'AM',r:'22-3-0'},
+     {n:'Charles Oliveira',f:'BR',r:'35-10-0'},
+     {n:'Max Holloway',f:'US',r:'26-8-0'},
+     {n:'Benoit Saint Denis',f:'FR',r:'13-2-0'},
+   ],
+   full:[
+     {n:'Justin Gaethje (Int.)',f:'US',r:'25-5-0'},{n:'Arman Tsarukyan',f:'AM',r:'22-3-0'},
+     {n:'Charles Oliveira',f:'BR',r:'35-10-0'},{n:'Max Holloway',f:'US',r:'26-8-0'},
+     {n:'Benoit Saint Denis',f:'FR',r:'13-2-0'},{n:'Paddy Pimblett',f:'GB',r:'22-3-0'},
+     {n:'Dan Hooker',f:'NZ',r:'25-12-0'},{n:'Mateusz Gamrot',f:'PL',r:'24-6-0'},
+     {n:'Mauricio Ruffy',f:'BR',r:'11-0-0'},{n:'Rafael Fiziev',f:'XX',r:'12-3-0'},
+     {n:'Renato Moicano',f:'BR',r:'20-5-1'},{n:'Beneil Dariush',f:'XX',r:'22-6-1'},
+     {n:'Michael Chandler',f:'US',r:'23-8-0'},{n:'Manuel Torres',f:'MX',r:'15-3-0'},
+     {n:'Farès Ziam',f:'FR',r:'16-5-0'},
+   ]
+  },
+  {id:'mm-m', name:'Meio-Médio', weight:'170 LBS',
+   champ:{n:'Islam Makhachev', f:'RU', r:'28-1-0'},
+   top5:[
+     {n:'Della Maddalena',f:'AU',r:'17-2-0'},
+     {n:'Ian Machado Garry',f:'IE',r:'15-0-0'},
+     {n:'Michael Morales',f:'EC',r:'17-0-0'},
+     {n:'Belal Muhammad',f:'US',r:'24-3-0'},
+     {n:'Carlos Prates',f:'BR',r:'18-3-0'},
+   ],
+   full:[
+     {n:'Jack Della Maddalena',f:'AU',r:'17-2-0'},{n:'Ian Machado Garry',f:'IE',r:'15-0-0'},
+     {n:'Michael Morales',f:'EC',r:'17-0-0'},{n:'Belal Muhammad',f:'US',r:'24-3-0'},
+     {n:'Carlos Prates',f:'BR',r:'18-3-0'},{n:'Sean Brady',f:'US',r:'17-1-0'},
+     {n:'Kamaru Usman',f:'NG',r:'20-4-0'},{n:'Leon Edwards',f:'GB',r:'22-4-0'},
+     {n:'Joaquin Buckley',f:'US',r:'19-6-0'},{n:'Gabriel Bonfim',f:'BR',r:'16-1-0'},
+     {n:'Gilbert Burns',f:'BR',r:'22-8-0'},{n:'Uros Medic',f:'XX',r:'13-0-0'},
+     {n:'Michael Page',f:'GB',r:'22-3-0'},{n:'Colby Covington',f:'US',r:'17-4-0'},
+     {n:'Daniel Rodriguez',f:'US',r:'17-4-0'},
+   ]
+  },
+  {id:'medio-m', name:'Peso-Médio', weight:'185 LBS',
+   champ:{n:'Khamzat Chimaev', f:'SE', r:'14-0-0'},
+   top5:[
+     {n:'Dricus Du Plessis',f:'ZA',r:'22-3-0'},
+     {n:'Nassourdine Imavov',f:'FR',r:'17-4-0'},
+     {n:'Sean Strickland',f:'US',r:'30-6-0'},
+     {n:'Israel Adesanya',f:'NZ',r:'24-4-0'},
+     {n:'Caio Borralho',f:'BR',r:'18-1-0'},
+   ],
+   full:[
+     {n:'Dricus Du Plessis',f:'ZA',r:'22-3-0'},{n:'Nassourdine Imavov',f:'FR',r:'17-4-0'},
+     {n:'Sean Strickland',f:'US',r:'30-6-0'},{n:'Israel Adesanya',f:'NZ',r:'24-4-0'},
+     {n:'Caio Borralho',f:'BR',r:'18-1-0'},{n:'Brendan Allen',f:'US',r:'24-5-0'},
+     {n:'Anthony Hernandez',f:'US',r:'16-2-0'},{n:'Reinier de Ridder',f:'FR',r:'16-3-0'},
+     {n:'Robert Whittaker',f:'AU',r:'26-8-0'},{n:'Jared Cannonier',f:'US',r:'18-7-0'},
+     {n:'Roman Dolidze',f:'GE',r:'13-3-0'},{n:'Gregory Rodrigues',f:'BR',r:'18-4-0'},
+     {n:'Paulo Costa',f:'BR',r:'14-4-0'},{n:'Joe Pyfer',f:'US',r:'14-2-0'},
+     {n:'Brunno Ferreira',f:'BR',r:'11-1-0'},
+   ]
+  },
+  {id:'mp-m', name:'Meio-Pesado', weight:'205 LBS',
+   champ:{n:'Alex Pereira', f:'BR', r:'13-2-0'},
+   top5:[
+     {n:'Magomed Ankalaev',f:'RU',r:'19-1-1'},
+     {n:'Jiří Procházka',f:'CZ',r:'30-4-1'},
+     {n:'Carlos Ulberg',f:'NZ',r:'13-1-0'},
+     {n:'Khalil Rountree Jr.',f:'US',r:'15-5-0'},
+     {n:'Jan Blachowicz',f:'PL',r:'30-10-0'},
+   ],
+   full:[
+     {n:'Magomed Ankalaev',f:'RU',r:'19-1-1'},{n:'Jiří Procházka',f:'CZ',r:'30-4-1'},
+     {n:'Carlos Ulberg',f:'NZ',r:'13-1-0'},{n:'Khalil Rountree Jr.',f:'US',r:'15-5-0'},
+     {n:'Jan Blachowicz',f:'PL',r:'30-10-0'},{n:'Azamat Murzakanov',f:'RU',r:'14-2-0'},
+     {n:'Jamahal Hill',f:'US',r:'12-2-0'},{n:'Bogdan Guskov',f:'RU',r:'15-1-0'},
+     {n:'Volkan Oezdemir',f:'FR',r:'19-8-0'},{n:'Dominick Reyes',f:'US',r:'12-5-0'},
+     {n:'Aleksandar Rakic',f:'XX',r:'14-4-0'},{n:'Johnny Walker',f:'BR',r:'22-9-0'},
+     {n:'Nikita Krylov',f:'UA',r:'30-10-0'},{n:'Dustin Jacoby',f:'US',r:'18-8-1'},
+     {n:'Zhang Mingyang',f:'CN',r:'16-4-0'},
+   ]
+  },
+  {id:'pesado-m', name:'Peso-Pesado', weight:'265 LBS',
+   champ:{n:'Tom Aspinall', f:'GB', r:'15-3-0'},
+   top5:[
+     {n:'Ciryl Gane',f:'FR',r:'12-2-0'},
+     {n:'Alexander Volkov',f:'RU',r:'38-10-0'},
+     {n:'Sergei Pavlovich',f:'RU',r:'18-2-0'},
+     {n:'Curtis Blaydes',f:'US',r:'18-5-0'},
+     {n:'Waldo Cortes Acosta',f:'XX',r:'16-1-0'},
+   ],
+   full:[
+     {n:'Ciryl Gane',f:'FR',r:'12-2-0'},{n:'Alexander Volkov',f:'RU',r:'38-10-0'},
+     {n:'Sergei Pavlovich',f:'RU',r:'18-2-0'},{n:'Curtis Blaydes',f:'US',r:'18-5-0'},
+     {n:'Waldo Cortes Acosta',f:'XX',r:'16-1-0'},{n:'Serghei Spivac',f:'XX',r:'16-3-0'},
+     {n:'Rizvan Kuniev',f:'RU',r:'11-0-0'},{n:'Derrick Lewis',f:'US',r:'27-12-0'},
+     {n:'Marcin Tybura',f:'PL',r:'25-8-0'},{n:'Ante Delija',f:'XX',r:'22-5-0'},
+     {n:'Tallison Teixeira',f:'BR',r:'8-0-0'},{n:'Mick Parkin',f:'GB',r:'10-0-0'},
+     {n:'Shamil Gaziev',f:'RU',r:'11-0-0'},{n:'Valter Walker',f:'BR',r:'12-4-0'},
+     {n:'Tai Tuivasa',f:'AU',r:'15-7-0'},
+   ]
+  },
+];
+
+const DIVS_FEM = [
+  {id:'palha-f', name:'Peso-Palha', weight:'115 LBS',
+   champ:{n:'Mackenzie Dern', f:'US', r:'14-3-0'},
+   top5:[
+     {n:'Zhang Weili',f:'CN',r:'25-3-0'},{n:'Tatiana Suarez',f:'US',r:'11-0-0'},
+     {n:'Virna Jandiroba',f:'BR',r:'21-3-0'},{n:'Yan Xiaonan',f:'CN',r:'18-4-0'},
+     {n:'Amanda Lemos',f:'BR',r:'14-4-1'},
+   ],
+   full:[
+     {n:'Zhang Weili',f:'CN',r:'25-3-0'},{n:'Tatiana Suarez',f:'US',r:'11-0-0'},
+     {n:'Virna Jandiroba',f:'BR',r:'21-3-0'},{n:'Yan Xiaonan',f:'CN',r:'18-4-0'},
+     {n:'Amanda Lemos',f:'BR',r:'14-4-1'},{n:'Loopy Godinez',f:'MX',r:'11-3-0'},
+     {n:'Tabatha Ricci',f:'BR',r:'9-1-0'},{n:'Gillian Robertson',f:'XX',r:'13-7-0'},
+     {n:'Jéssica Andrade',f:'BR',r:'26-12-0'},{n:'Amanda Ribas',f:'BR',r:'13-5-0'},
+     {n:'Fatima Kline',f:'US',r:'8-1-0'},{n:'Denise Gomes',f:'BR',r:'10-1-0'},
+     {n:'Alexia Thainara',f:'BR',r:'9-2-0'},{n:'Angela Hill',f:'US',r:'18-14-0'},
+     {n:'Mizuki',f:'JP',r:'18-4-2'},
+   ]
+  },
+  {id:'mosca-f', name:'Peso-Mosca Fem.', weight:'125 LBS',
+   champ:{n:'Valentina Shevchenko', f:'KG', r:'24-4-1'},
+   top5:[
+     {n:'Natalia Silva',f:'BR',r:'18-4-1'},{n:'Manon Fiorot',f:'FR',r:'12-1-0'},
+     {n:'Erin Blanchfield',f:'US',r:'12-2-0'},{n:'Alexa Grasso',f:'MX',r:'16-4-1'},
+     {n:'Kayla Harrison',f:'US',r:'18-1-0'},
+   ],
+   full:[
+     {n:'Natalia Silva',f:'BR',r:'18-4-1'},{n:'Manon Fiorot',f:'FR',r:'12-1-0'},
+     {n:'Erin Blanchfield',f:'US',r:'12-2-0'},{n:'Alexa Grasso',f:'MX',r:'16-4-1'},
+     {n:'Kayla Harrison',f:'US',r:'18-1-0'},{n:'Taila Santos',f:'BR',r:'22-3-0'},
+     {n:'Casey O\'Neill',f:'AU',r:'10-2-0'},{n:'Viviane Araújo',f:'BR',r:'12-5-0'},
+     {n:'Maycee Barber',f:'US',r:'14-2-0'},{n:'Amanda Ribas',f:'BR',r:'13-5-0'},
+     {n:'Katlyn Chookagian',f:'US',r:'18-7-0'},{n:'Jennifer Maia',f:'BR',r:'21-12-1'},
+     {n:'Andrea Lee',f:'US',r:'14-6-0'},{n:'Maryna Moroz',f:'UA',r:'13-5-0'},
+     {n:'Joanne Wood',f:'GB',r:'16-7-0'},
+   ]
+  },
+  {id:'galo-f', name:'Peso-Galo Fem.', weight:'135 LBS',
+   champ:{n:'Kayla Harrison', f:'US', r:'18-1-0'},
+   top5:[
+     {n:'Julianna Peña',f:'US',r:'12-5-0'},{n:'Raquel Pennington',f:'US',r:'16-9-0'},
+     {n:'Erin Blanchfield',f:'US',r:'12-2-0'},{n:'Ketlen Vieira',f:'BR',r:'14-4-0'},
+     {n:'Maycee Barber',f:'US',r:'14-2-0'},
+   ],
+   full:[
+     {n:'Julianna Peña',f:'US',r:'12-5-0'},{n:'Raquel Pennington',f:'US',r:'16-9-0'},
+     {n:'Erin Blanchfield',f:'US',r:'12-2-0'},{n:'Ketlen Vieira',f:'BR',r:'14-4-0'},
+     {n:'Maycee Barber',f:'US',r:'14-2-0'},{n:'Holly Holm',f:'US',r:'15-8-0'},
+     {n:'Norma Dumont',f:'BR',r:'11-3-0'},{n:'Pannie Kianzad',f:'XX',r:'18-7-0'},
+     {n:'Irene Aldana',f:'MX',r:'14-8-0'},{n:'Macy Chiasson',f:'US',r:'10-3-0'},
+     {n:'Karol Rosa',f:'BR',r:'18-8-0'},{n:'Lina Länsberg',f:'SE',r:'11-6-0'},
+     {n:'Yana Kunitskaya',f:'RU',r:'14-8-0'},{n:'Aspen Ladd',f:'US',r:'12-3-0'},
+     {n:'Sara McMann',f:'US',r:'16-7-0'},
+   ]
+  },
+];
+
+const P4P_MASC = [
+  {n:'Islam Makhachev',f:'RU',r:'28-1-0'},{n:'Ilia Topuria',f:'GE',r:'16-0-0'},
+  {n:'Khamzat Chimaev',f:'SE',r:'14-0-0'},{n:'A. Volkanovski',f:'AU',r:'27-4-0'},
+  {n:'Alex Pereira',f:'BR',r:'13-2-0'},{n:'Petr Yan',f:'RU',r:'17-5-0'},
+  {n:'Tom Aspinall',f:'GB',r:'15-3-0'},{n:'Merab Dvalishvili',f:'GE',r:'18-4-0'},
+  {n:'Alexandre Pantoja',f:'BR',r:'29-6-0'},{n:'Joshua Van',f:'NZ',r:'11-2-0'},
+  {n:'Dricus Du Plessis',f:'ZA',r:'22-3-0'},{n:'Charles Oliveira',f:'BR',r:'35-10-0'},
+  {n:'Magomed Ankalaev',f:'RU',r:'19-1-1'},{n:'Della Maddalena',f:'AU',r:'17-2-0'},
+  {n:'Max Holloway',f:'US',r:'26-8-0'},
+];
+
+const P4P_FEM = [
+  {n:'Valentina Shevchenko',f:'KG',r:'24-4-1'},{n:'Kayla Harrison',f:'US',r:'18-1-0'},
+  {n:'Zhang Weili',f:'CN',r:'25-3-0'},{n:'Natalia Silva',f:'BR',r:'18-4-1'},
+  {n:'Mackenzie Dern',f:'US',r:'14-3-0'},{n:'Manon Fiorot',f:'FR',r:'12-1-0'},
+  {n:'Erin Blanchfield',f:'US',r:'12-2-0'},{n:'Julianna Peña',f:'US',r:'12-5-0'},
+  {n:'Alexa Grasso',f:'MX',r:'16-4-1'},{n:'Virna Jandiroba',f:'BR',r:'21-3-0'},
+  {n:'Tatiana Suarez',f:'US',r:'11-0-0'},{n:'Raquel Pennington',f:'US',r:'16-9-0'},
+  {n:'Yan Xiaonan',f:'CN',r:'18-4-0'},{n:'Rose Namajunas',f:'US',r:'13-6-0'},
+  {n:'Maycee Barber',f:'US',r:'14-2-0'},
+];
+
+/* ── HELPERS ── */
+function flag(code){ return `<div class="fw">${F[code]||F.XX}</div>`; }
+function flagM(code){ return `<div class="mr-fw">${F[code]||F.XX}</div>`; }
+function flagP(code){ return `<div class="p4p-fw">${F[code]||F.XX}</div>`; }
+function getSlug(name){
+  return 'atletas/' + name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-').replace(/[^\w-]/g, '') + '.html';
+}
+
+function buildCard(div){
+  const rows = div.top5.map((a,i)=>`
+    <a href="${getSlug(a.n)}" class="athlete-row" style="text-decoration:none">
+      <span class="rank-num">${i+1}</span>
+      ${flag(a.f)}
+      <span class="aname">${a.n}</span>
+      <span class="arec">${a.r}</span>
+    </a>`).join('');
+  return `
+    <div class="rank-card">
+      <div class="rank-card-header">
+        <h3>${div.name}</h3><span class="weight">${div.weight}</span>
+      </div>
+      <a href="${getSlug(div.champ.n)}" class="champ-row" style="text-decoration:none">
+        <div class="champ-badge"><span>C</span></div>
+        ${flag(div.champ.f)}
+        <span class="champ-name">${div.champ.n}</span>
+        <span class="champ-record">${div.champ.r}</span>
+      </a>
+      ${rows}
+      <button class="view-full-btn" onclick="openModal('${div.id}')">RANKING COMPLETO →</button>
+    </div>`;
+}
+
+function buildModal(div){
+  const rows = div.full.map((a,i)=>`
+    <a href="${getSlug(a.n)}" class="mrow" style="text-decoration:none">
+      <span class="mr-num">${i+1}</span>
+      ${flagM(a.f)}
+      <span class="mr-name">${a.n}</span>
+      <span class="mr-rec">${a.r}</span>
+    </a>`).join('');
+  return `
+    <div class="modal-overlay" id="modal-${div.id}">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h2>${div.name} (${div.weight}) — Top 15</h2>
+          <button class="modal-close" onclick="closeModal('${div.id}')">✕</button>
+        </div>
+        <a href="${getSlug(div.champ.n)}" class="mchamp" style="text-decoration:none">
+          <span class="mc-badge">CAMP.</span>
+          <div class="mc-fw">${F[div.champ.f]||F.XX}</div>
+          <span class="mc-name">${div.champ.n}</span>
+          <span class="mc-rec">${div.champ.r}</span>
+        </a>
+        ${rows}
+      </div>
+    </div>`;
+}
+
+function buildP4P(){
+  const mRows = P4P_MASC.map((a,i)=>`
+    <a href="${getSlug(a.n)}" class="p4p-row" style="text-decoration:none">
+      <span class="p4p-num">${i+1}</span>${flagP(a.f)}
+      <span class="p4p-name">${a.n}</span><span class="p4p-rec">${a.r}</span>
+    </a>`).join('');
+  const fRows = P4P_FEM.map((a,i)=>`
+    <a href="${getSlug(a.n)}" class="p4p-row" style="text-decoration:none">
+      <span class="p4p-num">${i+1}</span>${flagP(a.f)}
+      <span class="p4p-name">${a.n}</span><span class="p4p-rec">${a.r}</span>
+    </a>`).join('');
+  return `
+    <div class="p4p-block">
+      <div class="p4p-header"><h2>P4P Masculino</h2><p>Os melhores independente de divisão</p></div>
+      ${mRows}
+    </div>
+    <div class="p4p-block">
+      <div class="p4p-header"><h2>P4P Feminino</h2><p>As melhores independente de divisão</p></div>
+      ${fRows}
+    </div>`;
+}
+
+/* ── RENDER ── */
+document.getElementById('grid-masc').innerHTML = DIVS_MASC.map(buildCard).join('');
+document.getElementById('grid-fem').innerHTML  = DIVS_FEM.map(buildCard).join('');
+document.getElementById('grid-p4p').innerHTML  = buildP4P();
+document.getElementById('modals-container').innerHTML =
+  [...DIVS_MASC,...DIVS_FEM].map(buildModal).join('');
+
+/* ── UI ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>40);
+});
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+function openModal(id){
+  document.getElementById('modal-'+id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById('modal-'+id).classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('modal-overlay')){
+    e.target.classList.remove('open');
+    document.body.style.overflow='';
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay.open').forEach(m=>{
+      m.classList.remove('open');
+      document.body.style.overflow='';
+    });
+  }
+});
+</script>
+</body>
+</html>
